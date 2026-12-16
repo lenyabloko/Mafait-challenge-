@@ -1,0 +1,24 @@
+{
+  "language": "English",
+  "articles": {
+    "indefinite": {"forms": ["a", "an"],
+                   "choose": [{"next_word_matches": "^[aeiouAEIOU]", "form": "an"}, {"form": "a"}]},
+    "definite":   {"forms": ["the"], "choose": [{"form": "the"}]}
+  },
+  "constructions": [
+    {"id": "en.specification.is_of",     "relation": "specification",
+     "pattern": "{member:proper} is {art:indefinite|definite} {role:noun} of {owner:proper}"},
+    {"id": "en.specification.has_called", "relation": "specification",
+     "pattern": "{owner:proper} has {art:indefinite} {role:noun} called {member:proper}"},
+
+    {"id": "en.part.every_has",          "relation": "part",
+     "pattern": "every {whole:noun} has {art:indefinite} {part:noun}"},
+    {"id": "en.part.is_part_of",         "relation": "part",
+     "pattern": "{art:indefinite} {part:noun} is part of every {whole:noun}"},
+
+    {"id": "en.characteristic.has_specific", "relation": "characteristic",
+     "pattern": "every kind of {kind:noun} has {art:indefinite} specific {feature:noun}"},
+    {"id": "en.characteristic.is_characteristic_for", "relation": "characteristic",
+     "pattern": "{art:indefinite} {feature:noun} is characteristic for every kind of {kind:noun}"}
+  ]
+}

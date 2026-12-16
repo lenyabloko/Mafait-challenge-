@@ -1,0 +1,23 @@
+{
+  "language": "Nederlands",
+  "articles": {
+    "indefinite": {"forms": ["een"], "choose": [{"form": "een"}]},
+    "definite":   {"forms": ["de", "het"], "choose": [{"form": "de"}]}
+  },
+  "constructions": [
+    {"id": "nl.specification.is_van",       "relation": "specification",
+     "pattern": "{member:proper} is {art:indefinite|definite} {role:noun} van {owner:proper}"},
+    {"id": "nl.specification.heeft_genaamd", "relation": "specification",
+     "pattern": "{owner:proper} heeft {art:indefinite} {role:noun} genaamd {member:proper}"},
+
+    {"id": "nl.part.iedere_heeft",          "relation": "part",
+     "pattern": "iedere|ieder {whole:noun} heeft {art:indefinite} {part:noun}"},
+    {"id": "nl.part.is_deel_van",           "relation": "part",
+     "pattern": "{art:indefinite} {part:noun} is deel van iedere|ieder {whole:noun}"},
+
+    {"id": "nl.characteristic.heeft_specifiek", "relation": "characteristic",
+     "pattern": "iedere|ieder soort {kind:noun} heeft {art:indefinite} specifiek {feature:noun}"},
+    {"id": "nl.characteristic.karakteristiek_voor", "relation": "characteristic",
+     "pattern": "{art:indefinite} {feature:noun} is karakteristiek voor ieder|iedere soort {kind:noun}"}
+  ]
+}

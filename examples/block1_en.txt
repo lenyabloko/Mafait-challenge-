@@ -1,0 +1,7 @@
+# given | expected conclusion   (from Mafait's challenge PDF, English, Block 1)
+Paul is a son of John. | John has a son called Paul.
+Anna has a daughter called Laura. | Laura is a daughter of Anna.
+Every car has an engine. | An engine is part of every car.
+A sail is part of every sailboat. | Every sailboat has a sail.
+Every kind of liquid has a specific boiling point. | A boiling point is characteristic for every kind of liquid.
+A condensation point is characteristic for every kind of gas. | Every kind of gas has a specific condensation point.

@@ -1,0 +1,7 @@
+# gegeven | verwachte conclusie   (uit Mafaits challenge-PDF, Nederlands, blok 1)
+Paul is een zoon van Jan. | Jan heeft een zoon genaamd Paul.
+Anna heeft een dochter genaamd Laura. | Laura is een dochter van Anna.
+Iedere auto heeft een motor. | Een motor is deel van iedere auto.
+Een zeil is deel van iedere zeilboot. | Iedere zeilboot heeft een zeil.
+Iedere soort vloeistof heeft een specifiek kookpunt. | Een kookpunt is karakteristiek voor ieder soort vloeistof.
+Een condensatiepunt is karakteristiek voor ieder soort gas. | Iedere soort gas heeft een specifiek condensatiepunt.
