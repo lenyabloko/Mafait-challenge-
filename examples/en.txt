@@ -1,0 +1,36 @@
+# Mafait's challenge, English PDF. "> " is given, "< " is the expected conclusion or assumption.
+# The whole file runs in ONE reasoner, so every block shares one system.
+
+## Block 1, Definition 1
+> Paul is a son of John.
+< John has a son called Paul.
+> Anna has a daughter called Laura.
+< Laura is a daughter of Anna.
+## Block 1, Definition 2
+> Every car has an engine.
+< An engine is part of every car.
+> A sail is part of every sailboat.
+< Every sailboat has a sail.
+## Block 1, Definition 3
+> Every kind of liquid has a specific boiling point.
+< A boiling point is characteristic for every kind of liquid.
+> A condensation point is characteristic for every kind of gas.
+< Every kind of gas has a specific condensation point.
+
+## Block 2, Definition 4
+> Every family has a parent and a child.
+< A parent and a child are part of every family.
+## Block 2, Definitions 5a and 5b
+> Michael is a parent.
+< Michael is part of a family.
+< Michael has probably a child.
+> Adam is a child.
+< Adam is part of a family.
+< Adam has probably a parent.
+## Block 2, Definitions 6a and 6b
+> Peter has a parent.
+< Peter is probably a child.
+< Peter is probably part of a family.
+> Ronald has a child.
+< Ronald is probably a parent.
+< Ronald is probably part of a family.

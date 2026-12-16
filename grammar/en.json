@@ -1,24 +1,30 @@
 {
   "language": "English",
-  "articles": {
-    "indefinite": {"forms": ["a", "an"],
-                   "choose": [{"next_word_matches": "^[aeiouAEIOU]", "form": "an"}, {"form": "a"}]},
-    "definite":   {"forms": ["the"], "choose": [{"form": "the"}]}
+  "determiners": {
+    "every_kind": ["every kind of"],
+    "every": ["every"],
+    "indef": ["a", "an"],
+    "def": ["the"]
   },
+  "indef_choice": [{"next_word_matches": "^[aeiouAEIOU]", "form": "an"}, {"form": "a"}],
+  "learn_forms": [],
+  "specific": "specific",
+  "and": "and",
+  "probable": "probably",
   "constructions": [
-    {"id": "en.specification.is_of",     "relation": "specification",
-     "pattern": "{member:proper} is {art:indefinite|definite} {role:noun} of {owner:proper}"},
-    {"id": "en.specification.has_called", "relation": "specification",
-     "pattern": "{owner:proper} has {art:indefinite} {role:noun} called {member:proper}"},
-
-    {"id": "en.part.every_has",          "relation": "part",
-     "pattern": "every {whole:noun} has {art:indefinite} {part:noun}"},
-    {"id": "en.part.is_part_of",         "relation": "part",
-     "pattern": "{art:indefinite} {part:noun} is part of every {whole:noun}"},
-
-    {"id": "en.characteristic.has_specific", "relation": "characteristic",
-     "pattern": "every kind of {kind:noun} has {art:indefinite} specific {feature:noun}"},
-    {"id": "en.characteristic.is_characteristic_for", "relation": "characteristic",
-     "pattern": "{art:indefinite} {feature:noun} is characteristic for every kind of {kind:noun}"}
+    {"id": "is_of", "relation": "IS", "pattern": "{subj} is~are [probable] {obj} of {extra}",
+     "requires": {"subj": ["proper"], "obj": ["indef", "def"], "extra": ["proper"]}},
+    {"id": "is", "relation": "IS", "pattern": "{subj} is~are [probable] {obj}",
+     "requires": {"subj": ["proper"], "obj": ["indef", "def"]}},
+    {"id": "has_called", "relation": "HAS", "pattern": "{subj} has~have [probable] {obj} called {extra}",
+     "requires": {"subj": ["proper"], "obj": ["indef"], "extra": ["proper"]}},
+    {"id": "has", "relation": "HAS", "pattern": "{subj} has~have [probable] {obj}",
+     "requires": {"obj": ["indef", "def"]}},
+    {"id": "part_of", "relation": "HAS", "pattern": "{obj} is~are [probable] part of {subj}",
+     "requires": {"subj": ["every", "indef", "def"]}, "forbid": {"obj": ["specific"]}},
+    {"id": "characteristic_for", "relation": "HAS",
+     "pattern": "{obj} is~are [probable] characteristic for every kind of {subj:noun}",
+     "requires": {"obj": ["indef"]},
+     "sets": {"subj": {"quant": "every", "kind": true}, "obj": {"specific": true}}}
   ]
 }

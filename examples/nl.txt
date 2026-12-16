@@ -1,0 +1,36 @@
+# Mafaits challenge, Nederlandse PDF. "> " is gegeven, "< " is de verwachte conclusie of aanname.
+# Het hele bestand loopt in EEN redeneerder.
+
+## Blok 1, definitie 1
+> Paul is een zoon van Jan.
+< Jan heeft een zoon genaamd Paul.
+> Anna heeft een dochter genaamd Laura.
+< Laura is een dochter van Anna.
+## Blok 1, definitie 2
+> Iedere auto heeft een motor.
+< Een motor is deel van iedere auto.
+> Een zeil is deel van iedere zeilboot.
+< Iedere zeilboot heeft een zeil.
+## Blok 1, definitie 3
+> Iedere soort vloeistof heeft een specifiek kookpunt.
+< Een kookpunt is karakteristiek voor ieder soort vloeistof.
+> Een condensatiepunt is karakteristiek voor ieder soort gas.
+< Iedere soort gas heeft een specifiek condensatiepunt.
+
+## Blok 2, definitie 4
+> Ieder gezin heeft een ouder en een kind.
+< Een ouder en een kind zijn deel van ieder gezin.
+## Blok 2, definities 5a en 5b
+> Sjors is een ouder.
+< Sjors is deel van een gezin.
+< Sjors heeft waarschijnlijk een kind.
+> André is een kind.
+< André is deel van een gezin.
+< André heeft waarschijnlijk een ouder.
+## Blok 2, definities 6a en 6b (volgorde zoals in de Engelse PDF)
+> Peter heeft een ouder.
+< Peter is waarschijnlijk een kind.
+< Peter is waarschijnlijk deel van een gezin.
+> Willem heeft een kind.
+< Willem is waarschijnlijk een ouder.
+< Willem is waarschijnlijk deel van een gezin.

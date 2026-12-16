@@ -1,23 +1,30 @@
 {
   "language": "Nederlands",
-  "articles": {
-    "indefinite": {"forms": ["een"], "choose": [{"form": "een"}]},
-    "definite":   {"forms": ["de", "het"], "choose": [{"form": "de"}]}
+  "determiners": {
+    "every_kind": ["iedere soort", "ieder soort"],
+    "every": ["iedere", "ieder"],
+    "indef": ["een"],
+    "def": ["de", "het"]
   },
+  "indef_choice": [{"form": "een"}],
+  "learn_forms": ["every", "def"],
+  "specific": "specifiek",
+  "and": "en",
+  "probable": "waarschijnlijk",
   "constructions": [
-    {"id": "nl.specification.is_van",       "relation": "specification",
-     "pattern": "{member:proper} is {art:indefinite|definite} {role:noun} van {owner:proper}"},
-    {"id": "nl.specification.heeft_genaamd", "relation": "specification",
-     "pattern": "{owner:proper} heeft {art:indefinite} {role:noun} genaamd {member:proper}"},
-
-    {"id": "nl.part.iedere_heeft",          "relation": "part",
-     "pattern": "iedere|ieder {whole:noun} heeft {art:indefinite} {part:noun}"},
-    {"id": "nl.part.is_deel_van",           "relation": "part",
-     "pattern": "{art:indefinite} {part:noun} is deel van iedere|ieder {whole:noun}"},
-
-    {"id": "nl.characteristic.heeft_specifiek", "relation": "characteristic",
-     "pattern": "iedere|ieder soort {kind:noun} heeft {art:indefinite} specifiek {feature:noun}"},
-    {"id": "nl.characteristic.karakteristiek_voor", "relation": "characteristic",
-     "pattern": "{art:indefinite} {feature:noun} is karakteristiek voor ieder|iedere soort {kind:noun}"}
+    {"id": "is_van", "relation": "IS", "pattern": "{subj} is~zijn [probable] {obj} van {extra}",
+     "requires": {"subj": ["proper"], "obj": ["indef", "def"], "extra": ["proper"]}},
+    {"id": "is", "relation": "IS", "pattern": "{subj} is~zijn [probable] {obj}",
+     "requires": {"subj": ["proper"], "obj": ["indef", "def"]}},
+    {"id": "heeft_genaamd", "relation": "HAS", "pattern": "{subj} heeft~hebben [probable] {obj} genaamd {extra}",
+     "requires": {"subj": ["proper"], "obj": ["indef"], "extra": ["proper"]}},
+    {"id": "heeft", "relation": "HAS", "pattern": "{subj} heeft~hebben [probable] {obj}",
+     "requires": {"obj": ["indef", "def"]}},
+    {"id": "deel_van", "relation": "HAS", "pattern": "{obj} is~zijn [probable] deel van {subj}",
+     "requires": {"subj": ["every", "indef", "def"]}, "forbid": {"obj": ["specific"]}},
+    {"id": "karakteristiek_voor", "relation": "HAS",
+     "pattern": "{obj} is~zijn [probable] karakteristiek voor ieder|iedere soort {subj:noun}",
+     "requires": {"obj": ["indef"]},
+     "sets": {"subj": {"quant": "every", "kind": true}, "obj": {"specific": true}}}
   ]
 }
