@@ -1,0 +1,15 @@
+#-----------------------------------------------------------------
+# Nieuwe kennis herziet eerdere kennis: vragen worden beantwoord,
+# veronderstellingen worden ingetrokken, en tegenspraak wordt niet geaccepteerd.
+Iedere persoon is een man of een vrouw.
+Iedere vader is een man.
+Iedere moeder is een vrouw.
+Iedere ouder is een vader of een moeder.
+Jan is een persoon.
+Jan is een ouder.
+Jan is een man.
+Jan is een moeder.
+Anna is een ouder.
+Anna is waarschijnlijk een vrouw.
+Anna is een man.
+Toon het verantwoordingsverslag over Anna.

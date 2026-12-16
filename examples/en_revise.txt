@@ -1,0 +1,38 @@
+# New knowledge revises earlier knowledge: answered questions, assumptions taken back, contradictions refused.
+> Every person is a man or a woman.
+< A man is probably not a woman.
+< A woman is probably not a man.
+> Every father is a man.
+> Every mother is a woman.
+> Every parent is a father or a mother.
+> John is a person.
+< Is John a man or a woman?
+> John is a parent.
+< Is John a father or a mother?
+> John is a man.
+< Is John a man or a woman?
+< John is probably not a woman.
+< John is probably not a mother.
+< Is John a father or a mother?
+< John is probably a father.
+> John is a mother.
+< This sentence is not accepted, because it conflicts with:
+< John is a man.
+> Peter is a person.
+< Is Peter a man or a woman?
+> Peter is a parent.
+< Is Peter a father or a mother?
+> Peter is not a mother.
+< Is Peter a father or a mother?
+< Peter is a father.
+< Peter is a man.
+> Anna is a parent.
+< Is Anna a father or a mother?
+> Anna is probably a woman.
+< Anna is possibly a mother.
+> Anna is a man.
+< Anna is probably a woman.
+< Anna is possibly a mother.
+< Anna is probably not a mother.
+< Is Anna a father or a mother?
+< Anna is probably a father.

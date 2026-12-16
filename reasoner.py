@@ -9,7 +9,7 @@ words, notification texts and sentence constructions.
   reason  generic rules over facts, the same for every language and every noun
   write   facts -> sentences, word by word, with the same constructions used to read
 """
-import json, re, sys
+import copy, json, re, sys
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
@@ -123,6 +123,7 @@ def derive(kb, opposites=(), late=False):
     S = statements(kb)
     if late:
         yield from converse(kb, S)
+        yield from contraposition(kb, S)
         return
     for f, m in kb.facts():
         c = m.certainty
@@ -168,15 +169,20 @@ def derive(kb, opposites=(), late=False):
                 continue                      # the question is already answered, or half answered
             yield Fact("IS", f.subj, u.obj, None, f.tense, u.neg), chain(m.certainty, um.certainty), None, (f, u)
 
-    # Rule 6, elimination: x is an a or a b, and x is not an a  =>  x is a b
+    # Rule 6, elimination: x is an a or a b, and x is (probably) not an a  =>  x is (probably) a b
     for q, qm in kb.facts("IS"):
         if q.subj.quant != "proper" or q.obj.quant != "or":
             continue
-        left = [p for p in q.obj.parts if not kb.holds(Fact("IS", q.subj, p, None, q.tense, True))]
+        nots = {p: Fact("IS", q.subj, p, None, q.tense, True) for p in q.obj.parts}
+        left = [p for p in q.obj.parts if not kb.holds(nots[p], False)]
         if len(left) == 1:
+            c = qm.certainty
+            for p in q.obj.parts:
+                if p != left[0]:
+                    c = chain(c, kb[nots[p]].certainty)
             source = tuple(qm.because[0]) if qm.source == "derived" and qm.because else (q,)
-            yield Fact("IS", q.subj, left[0], None, q.tense), qm.certainty, ("answered", q), \
-                source + tuple(Fact("IS", q.subj, p, None, q.tense, True) for p in q.obj.parts if p != left[0])
+            yield Fact("IS", q.subj, left[0], None, q.tense), c, ("answered", q) if c != POSSIBLE else None, \
+                source + tuple(nots[p] for p in q.obj.parts if p != left[0])
 
     # Rule 7, exclusive choice: every P is an a or a b  =>  an a is probably not a b
     for u, um in kb.facts("IS", certain=True):
@@ -269,6 +275,20 @@ def converse(kb, S):
                 yield Fact("IS", NP("indef", v.subj.words), NP("indef", u.subj.words)), PROBABLE, None, (v, u)
 
 
+def contraposition(kb, S):
+    """Rule 13: every n is X, and x is (probably) not X  =>  x is (probably) not an n.
+    Only for what isn't known another way, once the other rules have nothing more to add."""
+    for u, um in S:
+        if um.certainty != CERTAIN or u.neg or u.subj.quant != "every" or u.obj.quant not in ("indef", "adj"):
+            continue
+        for f, m in kb.facts("IS"):
+            if (f.subj.quant == "proper" and f.neg and f.extra is None and f.obj == u.obj
+                    and f.obj.cls == u.obj.cls):
+                g = Fact("IS", f.subj, NP("indef", u.subj.words), None, f.tense, True)
+                if not kb.holds(g, False):
+                    yield g, m.certainty, None, (f, u)
+
+
 def conflicts(kb, facts):
     """Exclusive "or": every P is an a or a b, so nobody is both an a and a b."""
     for u, _ in kb.facts("IS"):
@@ -278,7 +298,7 @@ def conflicts(kb, facts):
         for f in facts:
             if f.rel != "IS" or f.neg or not f.obj.common or f.obj.words not in words:
                 continue
-            for g in facts + [g for g, _ in kb.facts("IS")]:
+            for g in facts + [g for g, _ in kb.facts("IS", certain=True)]:
                 if (g.rel == "IS" and g.subj == f.subj and not g.neg and g.obj.common
                         and g.obj.words in words and g.obj.words != f.obj.words):
                     return u
@@ -500,6 +520,87 @@ class Reasoner:
         self.plurals = {}     # singular -> plural, when the input has shown both
         self.groups = {}      # noun -> order in which a group of names was first formed
         self.learned = set()  # facts learned while reading the current sentence
+        self.withdrawn = set()    # assumptions taken back because newer knowledge contradicts them
+        self.restored = set()     # questions asked again in the current sentence
+        self.answered_by = {}     # question -> the fact that answered it
+
+    # ---- keeping the knowledge consistent
+    def exclusive(self, f):
+        """The certain facts that rule f out through an exclusive choice:
+        every P is an a or a b, and x is an a  =>  x is not a b."""
+        if f.rel != "IS" or f.neg or f.subj.quant != "proper" or not f.obj.common or f.extra is not None:
+            return []
+        out = []
+        for u, _ in self.kb.facts("IS", certain=True):
+            if u.subj.quant != "every" or not noun_or(u.obj) or u.neg:
+                continue
+            words = {p.words for p in u.obj.parts}
+            if f.obj.words not in words:
+                continue
+            out += [g for g, _ in self.kb.facts("IS", certain=True)
+                    if g.subj == f.subj and g.tense == f.tense and not g.neg and g.extra is None
+                    and g.obj.common and g.obj.words in words and g.obj.words != f.obj.words]
+        return out
+
+    def contradicted(self, f, certainty):
+        """An assumption that certain knowledge rules out."""
+        if certainty == CERTAIN or f.rel != "IS" or f.obj.quant == "or":
+            return False
+        return self.kb.holds(replace(f, neg=not f.neg)) or bool(self.exclusive(f))
+
+    def withdraw(self, f, frames):
+        self.kb[f].current = False
+        self.withdrawn.add(f)
+        for q, a in list(self.answered_by.items()):   # a question answered by it is asked again
+            if a == f and q in self.kb and not self.kb[q].current:
+                self.kb[q].current = True
+                del self.answered_by[q]
+                self.restored.add(q)
+                frames.append((q, self.kb[q].certainty))
+
+    def revise(self, frames):
+        """Take back the assumptions that certain knowledge now contradicts, and everything that was
+        concluded only from them. Returns the facts taken back."""
+        dead = lambda p: (p[1] if isinstance(p, tuple) else p) in self.withdrawn \
+            and not self.kb[p[1] if isinstance(p, tuple) else p].current
+        out = []
+        while True:
+            gone = [f for f, m in self.kb.facts() if self.contradicted(f, m.certainty)]
+            gone += [f for f, m in self.kb.facts() if f not in gone and m.source == "derived" and m.because
+                     and all(any(dead(p) for p in why) for why in m.because)]
+            if not gone:
+                return out
+            for f in gone:
+                self.withdraw(f, frames)
+            out += gone
+
+    def answer_questions(self):
+        """x is an a or a b, and x is (probably) an a  =>  the question about x has been answered."""
+        out = []
+        for q, qm in self.kb.facts("IS"):
+            if q.subj.quant != "proper" or q.obj.quant != "or" or q.neg:
+                continue
+            hits = [Fact("IS", q.subj, p, None, q.tense) for p in q.obj.parts]
+            hits = [h for h in hits if self.kb.holds(h, False) and self.kb[h].certainty != POSSIBLE]
+            if hits:
+                self.answered_by[q] = max(hits, key=lambda h: self.kb[h].certainty)
+                out.append(q)
+        return out
+
+    def inconsistency(self):
+        """A certain fact and its negation, or two certain answers to an exclusive choice.
+        Returns the earlier fact that the newest knowledge conflicts with."""
+        for f, m in self.kb.facts("IS", certain=True):
+            if f.subj.quant != "proper" or f.obj.quant == "or" or f.extra is not None or f.neg:
+                continue
+            other = replace(f, neg=True)
+            if self.kb.holds(other):
+                return other if f in self.learned else f
+            clash = self.exclusive(f)
+            if clash:
+                old = [g for g in [f] + clash if g not in self.learned]
+                return old[0] if old else f
+        return None
 
     def learn(self, f, certainty, unique=False, source="derived", because=None):
         m = self.kb.get(f)
@@ -510,6 +611,8 @@ class Reasoner:
             return False
         if f.subj.quant == "indef" and certainty != CERTAIN and self.kb.holds(self.twin(f)):
             return False                       # "an n is probably X" when every n is X
+        if self.contradicted(f, certainty):
+            return False                       # an assumption that certain knowledge rules out
         self.kb[f] = Meta(certainty, True, unique or (m.unique if m else False), source,
                           [because] if because else [])
         self.learned.add(f)
@@ -530,7 +633,9 @@ class Reasoner:
     def tell_typed(self, sentence):
         """Read one sentence; return (kind, sentence) pairs. Kinds: conclusion, assumption, question,
         answered_note, answered, conflict, confirmed_conclusion, confirmed_assumption, note, error."""
-        self.learned = set()
+        self.learned, self.restored = set(), set()
+        snapshot = copy.deepcopy((self.kb, self.forms, self.plurals, self.groups, self.withdrawn, self.answered_by))
+        consistent = self.inconsistency() is None
         parsed = self.g.parse(sentence)
         if parsed is None:
             return [("error", self.g.messages["not_understood"].format(sentence.strip()))]
@@ -565,11 +670,18 @@ class Reasoner:
         for f in new:
             frames += self.unique_roles(f, f in reoccurred)
 
-        # Conclusions and assumptions: apply the rules until nothing new follows.
+        # Conclusions and assumptions: apply the rules until nothing new follows. After each round,
+        # take back what the new knowledge contradicts, and note the questions it answers.
         concluded, answered, late = [], [], False
+        withdrawn = self.revise(frames)
         while True:
             derived = [(f, c, note) for f, c, note, why in derive(self.kb, self.g.opposites, late)
                        if self.learn(f, c, because=why)]
+            withdrawn += self.revise(frames)
+            for q in self.answer_questions():
+                if q not in answered:
+                    frames += [("msg", "answered"), (q, self.kb[q].certainty)]
+                    answered.append(q)
             if not derived:
                 if late:
                     break
@@ -578,9 +690,11 @@ class Reasoner:
             late = False
             for f, c, note in derived:
                 if note and note[0] == "answered":
-                    frames.append(("msg", "answered"))
-                    frames.append((note[1], self.kb[note[1]].certainty))
-                    answered.append(note[1])
+                    self.answered_by[note[1]] = f
+                    if note[1] not in answered:
+                        frames.append(("msg", "answered"))
+                        frames.append((note[1], self.kb[note[1]].certainty))
+                        answered.append(note[1])
                 old = self.twin(f) if c == CERTAIN else None
                 if old is not None and self.kb.holds(old, False):
                     self.kb[old].current = False      # the assumption is now a conclusion
@@ -593,10 +707,28 @@ class Reasoner:
                                               and (not self.kb[fr[0]].current or self.kb[fr[0]].certainty > fr[1]))]
         for q in answered:
             self.kb[q].current = False        # an answered question is no longer asked
+        again = self.restored & set(answered)   # answered differently now: the new answer says it
+        if again:
+            keep = []
+            for i, fr in enumerate(frames):
+                if isinstance(fr[0], Fact) and fr[0] in again:
+                    continue
+                if fr == ("msg", "answered") and i + 1 < len(frames) and frames[i + 1][0] in again:
+                    continue
+                keep.append(fr)
+            frames = keep
+
+        # Knowledge that contradicts itself is not accepted: the sentence is undone.
+        clash = self.inconsistency() if consistent else None
+        if clash:
+            self.kb, self.forms, self.plurals, self.groups, self.withdrawn, self.answered_by = snapshot
+            return [("conflict", self.g.messages["conflict"]), ("conflict", self.write(clash, CERTAIN))]
 
         frames += self.groupings(new + [fr[0] for fr in frames if isinstance(fr[0], Fact)])
         kinds = {CERTAIN: "confirmed_conclusion", PROBABLE: "confirmed_assumption"}
+        taken_back = [f for f in dict.fromkeys(withdrawn) if f not in self.learned and not self.kb[f].current]
         return ([(kinds[c], self.write(f, c)) for f, c in confirmed]
+                + [("withdrawn", self.write(f, self.kb[f].certainty)) for f in taken_back]
                 + [("concluded_assumption", self.write(f, CERTAIN)) for f in concluded]
                 + self.render(frames) + [("note", n) for n in notes])
 

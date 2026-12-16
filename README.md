@@ -17,7 +17,7 @@ Python 3, no packages.
 python3 gui.py            # the window (needs Tkinter: python3-tk on Linux)
 python3 gui.py nl         # the window in Dutch
 python3 console.py        # the same, as text in a terminal
-python3 run_examples.py   # regression test: 112 of 112 sentences pass
+python3 run_examples.py   # regression test: 137 of 137 sentences pass
 ```
 
 ## In the browser
@@ -56,11 +56,19 @@ and every other way to the same conclusion after `and:`:
 - `grammar/<lang>.json`: the only place with words. Determiners, a few structure words, opposites
   (feminine/masculine), plural endings, and sentence constructions used both to read and to write.
 - `reasoner.py`: sentences become facts (IS / HAS, tense, negation, certainty: certain, probably, possibly),
-  and 12 generic rules draw conclusions, assumptions and questions until nothing new follows:
+  and 13 generic rules draw conclusions, assumptions and questions until nothing new follows:
   inversion, membership, assumptions from "every F has an a and a b", syllogism, elimination,
   exclusive choice, opposites, syllogism between classes, exclusion by an adjective,
   alternatives ("every parent is a man or a woman, every man is masculine, every woman is feminine,
-  so every parent is masculine or feminine"), and a converse assumption ("a man is probably a person").
+  so every parent is masculine or feminine"), a converse assumption ("a man is probably a person"),
+  and contraposition ("every mother is a woman, John is probably not a woman, so John is probably not a mother").
+- Knowledge stays consistent. After each sentence the reasoner checks what it knew before:
+  - a question is answered as soon as one answer is known or probable ("John is a man" answers
+    "Is John a man or a woman?", and through "probably not a mother" also "Is John a father or a mother?");
+  - an assumption that certain knowledge contradicts is taken back, together with everything concluded
+    only from it ("My assumptions that are no longer valid"), and a question it had answered is asked again;
+  - a sentence whose consequences contradict certain knowledge is not accepted, and nothing of it is kept.
+  Try it with the `Revising knowledge` file under `<reasoning>`.
 - `console.py`: numbering, layout, undo/redo, commands, reports.
 - `gui.py`: the window, in Tkinter.
 - `interface/<lang>.json`: the window's own texts.

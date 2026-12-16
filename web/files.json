@@ -1,7 +1,21 @@
-["reasoner.py", "console.py", "run_examples.py",
- "grammar/en.json", "grammar/nl.json", "interface/en.json", "interface/nl.json",
- "examples/en.txt", "examples/en_new.txt", "examples/nl.txt", "examples/nl_new.txt",
+[
+ "reasoner.py",
+ "console.py",
+ "run_examples.py",
+ "grammar/en.json",
+ "grammar/nl.json",
+ "interface/en.json",
+ "interface/nl.json",
+ "examples/en.txt",
+ "examples/en_new.txt",
+ "examples/nl.txt",
+ "examples/nl_new.txt",
  "files/English/reasoning/New names and nouns.txt",
  "files/English/reasoning/Scientific challenge.txt",
  "files/Nederlands/redeneren/Nieuwe namen en woorden.txt",
- "files/Nederlands/redeneren/Wetenschappelijke uitdaging.txt"]
+ "files/Nederlands/redeneren/Wetenschappelijke uitdaging.txt",
+ "examples/en_revise.txt",
+ "examples/nl_revise.txt",
+ "files/English/reasoning/Revising knowledge.txt",
+ "files/Nederlands/redeneren/Kennis herzien.txt"
+]

@@ -1,0 +1,29 @@
+# Nieuwe kennis herziet eerdere kennis.
+> Iedere persoon is een man of een vrouw.
+< Een man is waarschijnlijk geen vrouw.
+< Een vrouw is waarschijnlijk geen man.
+> Iedere vader is een man.
+> Iedere moeder is een vrouw.
+> Iedere ouder is een vader of een moeder.
+> Jan is een persoon.
+< Is Jan een man of een vrouw?
+> Jan is een ouder.
+< Is Jan een vader of een moeder?
+> Jan is een man.
+< Is Jan een man of een vrouw?
+< Jan is waarschijnlijk geen vrouw.
+< Jan is waarschijnlijk geen moeder.
+< Is Jan een vader of een moeder?
+< Jan is waarschijnlijk een vader.
+> Jan is een moeder.
+< Deze zin is niet geaccepteerd, omdat het in conflict is met:
+< Jan is een man.
+> Anna is een ouder.
+< Is Anna een vader of een moeder?
+> Anna is waarschijnlijk een vrouw.
+< Anna is mogelijk een moeder.
+> Anna is een man.
+< Anna is waarschijnlijk een vrouw.
+< Anna is mogelijk een moeder.
+< Is Anna een vader of een moeder?
+< Anna is waarschijnlijk een vader.

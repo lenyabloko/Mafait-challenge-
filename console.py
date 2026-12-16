@@ -14,7 +14,7 @@ from reasoner import Grammar, Reasoner
 
 HERE = Path(__file__).parent
 LINE = "#" + "-" * 65
-ORDER = ["confirmed_conclusion", "confirmed_assumption", "answered", "concluded_assumption",
+ORDER = ["confirmed_conclusion", "confirmed_assumption", "answered", "withdrawn", "concluded_assumption",
          "conclusion", "assumption", "question"]
 
 
@@ -57,12 +57,12 @@ class Console:
         return ["*", "* " + self.ui["replies"]["cleared"], "*"]
 
     def snapshot(self):
-        return copy.deepcopy((self.reasoner.kb, self.reasoner.forms, self.reasoner.plurals,
-                              self.reasoner.groups, self.number))
+        r = self.reasoner
+        return copy.deepcopy((r.kb, r.forms, r.plurals, r.groups, r.withdrawn, r.answered_by, self.number))
 
     def restore(self, snap):
         r = self.reasoner
-        r.kb, r.forms, r.plurals, r.groups, self.number = copy.deepcopy(snap)
+        r.kb, r.forms, r.plurals, r.groups, r.withdrawn, r.answered_by, self.number = copy.deepcopy(snap)
 
     def prompt(self, text):
         return f"{self.number},{self.ui[self.user]}> {text}"

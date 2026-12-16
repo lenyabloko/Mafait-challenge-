@@ -21,6 +21,7 @@
     "confirmed_conclusion": "My conclusions that have been confirmed:",
     "confirmed_assumption": "My assumptions that have been confirmed:",
     "answered": "My questions that have been answered:",
+    "withdrawn": "My assumptions that are no longer valid:",
     "conclusion": "My conclusions:",
     "assumption": "My assumptions:",
     "question": "My questions:",

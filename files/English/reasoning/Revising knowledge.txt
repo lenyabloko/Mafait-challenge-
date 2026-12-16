@@ -1,0 +1,15 @@
+#-----------------------------------------------------------------
+# New knowledge revises earlier knowledge: questions are answered,
+# assumptions are taken back, and contradictions are not accepted.
+Every person is a man or a woman.
+Every father is a man.
+Every mother is a woman.
+Every parent is a father or a mother.
+John is a person.
+John is a parent.
+John is a man.
+John is a mother.
+Anna is a parent.
+Anna is probably a woman.
+Anna is a man.
+Display the justification report about Anna.
