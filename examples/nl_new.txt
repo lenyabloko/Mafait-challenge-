@@ -1,0 +1,54 @@
+# Nieuwe zinnen, niet uit Mafaits voorbeelden: andere namen en zelfstandige naamwoorden.
+# De verwachte regels zijn van mij, met de hand gecontroleerd tegen zijn definities. Een sessie.
+
+> Lisa is een zus van Tom.
+< Tom heeft een zus genaamd Lisa.
+> Iedere fiets heeft een wiel.
+< Een wiel is deel van iedere fiets.
+> Een mast is deel van ieder schip.
+< Ieder schip heeft een mast.
+> Iedere soort metaal heeft een specifiek smeltpunt.
+< Een smeltpunt is karakteristiek voor ieder soort metaal.
+> Ieder team heeft een coach en een speler.
+< Een coach en een speler zijn deel van ieder team.
+> Sara is een coach.
+< Sara is deel van een team.
+< Sara heeft waarschijnlijk een speler.
+> Ben heeft een coach.
+< Ben is waarschijnlijk een speler.
+< Ben is waarschijnlijk deel van een team.
+> Mia heeft 2 sinaasappels.
+> Leo heeft 5 sinaasappels.
+< Mia en Leo hebben samen 7 sinaasappels.
+> Sara is een coach van Ben.
+< Ben heeft een coach genaamd Sara.
+< Ben is waarschijnlijk een speler van Sara.
+< Sara heeft waarschijnlijk een speler genaamd Ben.
+> Kim is een coach van Ben.
+< Kim is deel van een team.
+< Ben is waarschijnlijk een speler van Sara en Kim.
+< Kim heeft waarschijnlijk een speler genaamd Ben.
+< Kim en Sara zijn coach [meervoud van 'coach' is onbekend].
+< Ben heeft 2 coach [meervoud van 'coach' is onbekend], genaamd Sara en Kim.
+> Max was de eigenaar van Rex.
+< Rex heeft geen eigenaar meer.
+< Rex had een eigenaar genaamd Max.
+> Iedere eigenaar is een volwassene.
+< Max was een volwassene.
+> Ieder dier is een kat of een hond.
+< Een kat is waarschijnlijk geen hond.
+< Een hond is waarschijnlijk geen kat.
+> Rex is een kat en een hond.
+< Deze zin is niet geaccepteerd, omdat het in conflict is met:
+< Ieder dier is een kat of een hond.
+> Rex is een dier.
+< Is Rex een kat of een hond?
+> Rex is geen kat.
+< Gedetecteerd dat de gegenereerde vraag beantwoord is:
+< Is Rex een kat of een hond?
+< Rex is een hond.
+> Ann Lee is de burgemeester van de Stad.
+< De Stad heeft een burgemeester genaamd Ann Lee.
+> Bob Ray is de burgemeester van de Stad.
+< De Stad heeft een nieuwe burgemeester genaamd Bob Ray.
+< De Stad heeft een vorige burgemeester genaamd Ann Lee.

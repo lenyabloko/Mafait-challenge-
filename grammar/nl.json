@@ -1,15 +1,36 @@
 {
   "language": "Nederlands",
   "determiners": {
-    "every_kind": ["iedere soort", "ieder soort"],
-    "every": ["iedere", "ieder"],
-    "indef": ["een"],
-    "def": ["de", "het"]
+    "every_kind": [
+      "iedere soort",
+      "ieder soort"
+    ],
+    "every": [
+      "iedere",
+      "ieder"
+    ],
+    "indef": [
+      "een"
+    ],
+    "def": [
+      "de",
+      "het"
+    ]
   },
-  "indef_choice": [{"form": "een"}],
-  "learn_forms": ["every", "def"],
+  "indef_choice": [
+    {
+      "form": "een"
+    }
+  ],
+  "learn_forms": [
+    "every",
+    "def"
+  ],
   "specific": "specifiek",
-  "adjectives": {"new": "nieuwe", "previous": "vorige"},
+  "adjectives": {
+    "new": "nieuwe",
+    "previous": "vorige"
+  },
   "and": "en",
   "or": "of",
   "probable": "waarschijnlijk",
@@ -19,29 +40,185 @@
     "unknown_plural": "{0} [meervoud van '{0}' is onbekend]"
   },
   "constructions": [
-    {"id": "is_van", "relation": "IS", "pattern": "{subj} is~zijn/was~waren [probable] {obj} van {extra}",
-     "requires": {"subj": ["proper"], "obj": ["indef", "def"], "extra": ["proper"]}},
-    {"id": "vraag", "relation": "IS", "pattern": "is~zijn/was~waren {subj} [probable] {obj} ?",
-     "requires": {"subj": ["proper"], "obj": ["or"]}},
-    {"id": "is_geen", "relation": "IS", "pattern": "{subj} is~zijn/was~waren geen {obj:noun}",
-     "fact": {"neg": true}, "requires": {"subj": ["proper"]}},
-    {"id": "is", "relation": "IS", "pattern": "{subj} is~zijn/was~waren [probable] {obj}",
-     "requires": {"subj": ["proper", "every", "and"], "obj": ["indef", "def", "or", "plural"]}},
-    {"id": "heeft_geen_meer", "relation": "HAS", "pattern": "{subj} heeft~hebben geen {obj:noun} meer",
-     "fact": {"neg": true}, "requires": {"subj": ["proper"]}},
-    {"id": "heeft_aantal_genaamd", "relation": "HAS", "pattern": "{subj} heeft~hebben/had~hadden [probable] {obj} , genaamd {extra}",
-     "requires": {"subj": ["proper"], "obj": ["count"], "extra": ["and"]}},
-    {"id": "heeft_genaamd", "relation": "HAS", "pattern": "{subj} heeft~hebben/had~hadden [probable] {obj} genaamd {extra}",
-     "requires": {"subj": ["proper"], "obj": ["indef"], "extra": ["proper"]}},
-    {"id": "hebben_samen", "relation": "HAS_TOGETHER", "pattern": "{subj} heeft~hebben samen {obj}",
-     "requires": {"subj": ["and"], "obj": ["count"]}},
-    {"id": "heeft", "relation": "HAS", "pattern": "{subj} heeft~hebben/had~hadden [probable] {obj}",
-     "requires": {"subj": ["proper", "every", "indef", "def"], "obj": ["indef", "def", "count"]}},
-    {"id": "deel_van", "relation": "HAS", "pattern": "{obj} is~zijn [probable] deel van {subj}",
-     "requires": {"subj": ["every", "indef", "def"], "obj": ["indef", "def", "proper"]}, "forbid": {"obj": ["specific"]}},
-    {"id": "karakteristiek_voor", "relation": "HAS",
-     "pattern": "{obj} is~zijn [probable] karakteristiek voor ieder|iedere soort {subj:noun}",
-     "requires": {"obj": ["indef"]},
-     "sets": {"subj": {"quant": "every", "kind": true}, "obj": {"specific": true}}}
+    {
+      "id": "is_van",
+      "relation": "IS",
+      "pattern": "{subj} is~zijn/was~waren [probable] {obj} van {extra}",
+      "requires": {
+        "subj": [
+          "proper"
+        ],
+        "obj": [
+          "indef",
+          "def"
+        ],
+        "extra": [
+          "proper",
+          "and"
+        ]
+      }
+    },
+    {
+      "id": "vraag",
+      "relation": "IS",
+      "pattern": "is~zijn/was~waren {subj} [probable] {obj} ?",
+      "requires": {
+        "subj": [
+          "proper"
+        ],
+        "obj": [
+          "or"
+        ]
+      }
+    },
+    {
+      "id": "is_geen",
+      "relation": "IS",
+      "pattern": "{subj} is~zijn/was~waren [probable] geen {obj:noun}",
+      "fact": {
+        "neg": true
+      },
+      "requires": {
+        "subj": [
+          "proper",
+          "indef"
+        ]
+      }
+    },
+    {
+      "id": "is",
+      "relation": "IS",
+      "pattern": "{subj} is~zijn/was~waren [probable] {obj}",
+      "requires": {
+        "subj": [
+          "proper",
+          "every",
+          "and"
+        ],
+        "obj": [
+          "indef",
+          "def",
+          "or",
+          "plural"
+        ]
+      }
+    },
+    {
+      "id": "heeft_geen_meer",
+      "relation": "HAS",
+      "pattern": "{subj} heeft~hebben geen {obj:noun} meer",
+      "fact": {
+        "neg": true
+      },
+      "requires": {
+        "subj": [
+          "proper"
+        ]
+      }
+    },
+    {
+      "id": "heeft_aantal_genaamd",
+      "relation": "HAS",
+      "pattern": "{subj} heeft~hebben/had~hadden [probable] {obj} , genaamd {extra}",
+      "requires": {
+        "subj": [
+          "proper"
+        ],
+        "obj": [
+          "count"
+        ],
+        "extra": [
+          "and"
+        ]
+      }
+    },
+    {
+      "id": "heeft_genaamd",
+      "relation": "HAS",
+      "pattern": "{subj} heeft~hebben/had~hadden [probable] {obj} genaamd {extra}",
+      "requires": {
+        "subj": [
+          "proper"
+        ],
+        "obj": [
+          "indef"
+        ],
+        "extra": [
+          "proper"
+        ]
+      }
+    },
+    {
+      "id": "hebben_samen",
+      "relation": "HAS_TOGETHER",
+      "pattern": "{subj} heeft~hebben samen {obj}",
+      "requires": {
+        "subj": [
+          "and"
+        ],
+        "obj": [
+          "count"
+        ]
+      }
+    },
+    {
+      "id": "heeft",
+      "relation": "HAS",
+      "pattern": "{subj} heeft~hebben/had~hadden [probable] {obj}",
+      "requires": {
+        "subj": [
+          "proper",
+          "every",
+          "indef",
+          "def"
+        ],
+        "obj": [
+          "indef",
+          "def",
+          "count"
+        ]
+      }
+    },
+    {
+      "id": "deel_van",
+      "relation": "HAS",
+      "pattern": "{obj} is~zijn [probable] deel van {subj}",
+      "requires": {
+        "subj": [
+          "every",
+          "indef",
+          "def"
+        ],
+        "obj": [
+          "indef",
+          "def",
+          "proper"
+        ]
+      },
+      "forbid": {
+        "obj": [
+          "specific"
+        ]
+      }
+    },
+    {
+      "id": "karakteristiek_voor",
+      "relation": "HAS",
+      "pattern": "{obj} is~zijn [probable] karakteristiek voor ieder|iedere soort {subj:noun}",
+      "requires": {
+        "obj": [
+          "indef"
+        ]
+      },
+      "sets": {
+        "subj": {
+          "quant": "every",
+          "kind": true
+        },
+        "obj": {
+          "specific": true
+        }
+      }
+    }
   ]
 }

@@ -1,4 +1,4 @@
-"""Run each language's examples through ONE reasoner, as one session, and compare with Mafait's output.
+"""Run each examples file through ONE reasoner, as one session, and compare with the expected output.
 
 "> " given sentence, "< " required output (must appear, in this order), "? " optional output
 (Mafait's Block 8 lines). PASS means every required line appears; other lines are listed as notes.
@@ -9,12 +9,13 @@ from reasoner import Grammar, Reasoner
 
 here = Path(__file__).parent
 total = failed = 0
-for lang in ("en", "nl"):
+for path in sorted((here / "examples").glob("*.txt")):
+    lang = path.stem.split("_")[0]            # en.txt, en_new.txt -> grammar/en.json
     g = Grammar(here / "grammar" / f"{lang}.json")
-    r = Reasoner(g)
-    print(f"== {g.language}")
+    r = Reasoner(g)                           # one reasoner per file: one session
+    print(f"== {g.language}: {path.name}")
     cases, cur = [], None
-    for line in (here / "examples" / f"{lang}.txt").read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("> "):
             cur = (line[2:], [], [])
             cases.append(cur)

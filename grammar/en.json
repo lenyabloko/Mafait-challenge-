@@ -1,15 +1,35 @@
 {
   "language": "English",
   "determiners": {
-    "every_kind": ["every kind of"],
-    "every": ["every"],
-    "indef": ["a", "an"],
-    "def": ["the"]
+    "every_kind": [
+      "every kind of"
+    ],
+    "every": [
+      "every"
+    ],
+    "indef": [
+      "a",
+      "an"
+    ],
+    "def": [
+      "the"
+    ]
   },
-  "indef_choice": [{"next_word_matches": "^[aeiouAEIOU]", "form": "an"}, {"form": "a"}],
+  "indef_choice": [
+    {
+      "next_word_matches": "^[aeiouAEIOU]",
+      "form": "an"
+    },
+    {
+      "form": "a"
+    }
+  ],
   "learn_forms": [],
   "specific": "specific",
-  "adjectives": {"new": "new", "previous": "previous"},
+  "adjectives": {
+    "new": "new",
+    "previous": "previous"
+  },
   "and": "and",
   "or": "or",
   "probable": "probably",
@@ -19,29 +39,188 @@
     "unknown_plural": "{0} [plural of '{0}' is unknown]"
   },
   "constructions": [
-    {"id": "is_of", "relation": "IS", "pattern": "{subj} is~are/was~were [probable] {obj} of {extra}",
-     "requires": {"subj": ["proper"], "obj": ["indef", "def"], "extra": ["proper"]}},
-    {"id": "question", "relation": "IS", "pattern": "is~are/was~were {subj} [probable] {obj} ?",
-     "requires": {"subj": ["proper"], "obj": ["or"]}},
-    {"id": "is_not", "relation": "IS", "pattern": "{subj} is~are/was~were not {obj}",
-     "fact": {"neg": true}, "requires": {"subj": ["proper"], "obj": ["indef"]}},
-    {"id": "is", "relation": "IS", "pattern": "{subj} is~are/was~were [probable] {obj}",
-     "requires": {"subj": ["proper", "every", "and"], "obj": ["indef", "def", "or", "plural"]}},
-    {"id": "has_no_anymore", "relation": "HAS", "pattern": "{subj} has~have no {obj:noun} anymore",
-     "fact": {"neg": true}, "requires": {"subj": ["proper"]}},
-    {"id": "has_count_called", "relation": "HAS", "pattern": "{subj} has~have/had~had [probable] {obj} , called {extra}",
-     "requires": {"subj": ["proper"], "obj": ["count"], "extra": ["and"]}},
-    {"id": "has_called", "relation": "HAS", "pattern": "{subj} has~have/had~had [probable] {obj} called {extra}",
-     "requires": {"subj": ["proper"], "obj": ["indef"], "extra": ["proper"]}},
-    {"id": "has_together", "relation": "HAS_TOGETHER", "pattern": "{subj} has~have {obj} together",
-     "requires": {"subj": ["and"], "obj": ["count"]}},
-    {"id": "has", "relation": "HAS", "pattern": "{subj} has~have/had~had [probable] {obj}",
-     "requires": {"subj": ["proper", "every", "indef", "def"], "obj": ["indef", "def", "count"]}},
-    {"id": "part_of", "relation": "HAS", "pattern": "{obj} is~are [probable] part of {subj}",
-     "requires": {"subj": ["every", "indef", "def"], "obj": ["indef", "def", "proper"]}, "forbid": {"obj": ["specific"]}},
-    {"id": "characteristic_for", "relation": "HAS",
-     "pattern": "{obj} is~are [probable] characteristic for every kind of {subj:noun}",
-     "requires": {"obj": ["indef"]},
-     "sets": {"subj": {"quant": "every", "kind": true}, "obj": {"specific": true}}}
+    {
+      "id": "is_of",
+      "relation": "IS",
+      "pattern": "{subj} is~are/was~were [probable] {obj} of {extra}",
+      "requires": {
+        "subj": [
+          "proper"
+        ],
+        "obj": [
+          "indef",
+          "def"
+        ],
+        "extra": [
+          "proper",
+          "and"
+        ]
+      }
+    },
+    {
+      "id": "question",
+      "relation": "IS",
+      "pattern": "is~are/was~were {subj} [probable] {obj} ?",
+      "requires": {
+        "subj": [
+          "proper"
+        ],
+        "obj": [
+          "or"
+        ]
+      }
+    },
+    {
+      "id": "is_not",
+      "relation": "IS",
+      "pattern": "{subj} is~are/was~were [probable] not {obj}",
+      "fact": {
+        "neg": true
+      },
+      "requires": {
+        "subj": [
+          "proper",
+          "indef"
+        ],
+        "obj": [
+          "indef"
+        ]
+      }
+    },
+    {
+      "id": "is",
+      "relation": "IS",
+      "pattern": "{subj} is~are/was~were [probable] {obj}",
+      "requires": {
+        "subj": [
+          "proper",
+          "every",
+          "and"
+        ],
+        "obj": [
+          "indef",
+          "def",
+          "or",
+          "plural"
+        ]
+      }
+    },
+    {
+      "id": "has_no_anymore",
+      "relation": "HAS",
+      "pattern": "{subj} has~have no {obj:noun} anymore",
+      "fact": {
+        "neg": true
+      },
+      "requires": {
+        "subj": [
+          "proper"
+        ]
+      }
+    },
+    {
+      "id": "has_count_called",
+      "relation": "HAS",
+      "pattern": "{subj} has~have/had~had [probable] {obj} , called {extra}",
+      "requires": {
+        "subj": [
+          "proper"
+        ],
+        "obj": [
+          "count"
+        ],
+        "extra": [
+          "and"
+        ]
+      }
+    },
+    {
+      "id": "has_called",
+      "relation": "HAS",
+      "pattern": "{subj} has~have/had~had [probable] {obj} called {extra}",
+      "requires": {
+        "subj": [
+          "proper"
+        ],
+        "obj": [
+          "indef"
+        ],
+        "extra": [
+          "proper"
+        ]
+      }
+    },
+    {
+      "id": "has_together",
+      "relation": "HAS_TOGETHER",
+      "pattern": "{subj} has~have {obj} together",
+      "requires": {
+        "subj": [
+          "and"
+        ],
+        "obj": [
+          "count"
+        ]
+      }
+    },
+    {
+      "id": "has",
+      "relation": "HAS",
+      "pattern": "{subj} has~have/had~had [probable] {obj}",
+      "requires": {
+        "subj": [
+          "proper",
+          "every",
+          "indef",
+          "def"
+        ],
+        "obj": [
+          "indef",
+          "def",
+          "count"
+        ]
+      }
+    },
+    {
+      "id": "part_of",
+      "relation": "HAS",
+      "pattern": "{obj} is~are [probable] part of {subj}",
+      "requires": {
+        "subj": [
+          "every",
+          "indef",
+          "def"
+        ],
+        "obj": [
+          "indef",
+          "def",
+          "proper"
+        ]
+      },
+      "forbid": {
+        "obj": [
+          "specific"
+        ]
+      }
+    },
+    {
+      "id": "characteristic_for",
+      "relation": "HAS",
+      "pattern": "{obj} is~are [probable] characteristic for every kind of {subj:noun}",
+      "requires": {
+        "obj": [
+          "indef"
+        ]
+      },
+      "sets": {
+        "subj": {
+          "quant": "every",
+          "kind": true
+        },
+        "obj": {
+          "specific": true
+        }
+      }
+    }
   ]
 }

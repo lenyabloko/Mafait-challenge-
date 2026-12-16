@@ -1,0 +1,54 @@
+# New sentences, not from Mafait's examples: other names and nouns, to show nothing is fitted to his words.
+# Expected lines are mine, checked by hand against his definitions. One session, like en.txt.
+
+> Lisa is a sister of Tom.
+< Tom has a sister called Lisa.
+> Every bicycle has a wheel.
+< A wheel is part of every bicycle.
+> A mast is part of every ship.
+< Every ship has a mast.
+> Every kind of metal has a specific melting point.
+< A melting point is characteristic for every kind of metal.
+> Every team has a coach and a player.
+< A coach and a player are part of every team.
+> Sarah is a coach.
+< Sarah is part of a team.
+< Sarah has probably a player.
+> Ben has a coach.
+< Ben is probably a player.
+< Ben is probably part of a team.
+> Mia has 2 oranges.
+> Leo has 5 oranges.
+< Mia and Leo have 7 oranges together.
+> Sarah is a coach of Ben.
+< Ben has a coach called Sarah.
+< Ben is probably a player of Sarah.
+< Sarah has probably a player called Ben.
+> Kim is a coach of Ben.
+< Kim is part of a team.
+< Ben is probably a player of Sarah and Kim.
+< Kim has probably a player called Ben.
+< Kim and Sarah are coach [plural of 'coach' is unknown].
+< Ben has 2 coach [plural of 'coach' is unknown], called Sarah and Kim.
+> Max was the owner of Rex.
+< Rex has no owner anymore.
+< Rex had an owner called Max.
+> Every owner is an adult.
+< Max was an adult.
+> Every animal is a cat or a dog.
+< A cat is probably not a dog.
+< A dog is probably not a cat.
+> Rex is a cat and a dog.
+< This sentence is not accepted, because it conflicts with:
+< Every animal is a cat or a dog.
+> Rex is an animal.
+< Is Rex a cat or a dog?
+> Rex is not a cat.
+< Detected that the generated question has been answered:
+< Is Rex a cat or a dog?
+< Rex is a dog.
+> Ann Lee is the mayor of the City.
+< The City has a mayor called Ann Lee.
+> Bob Ray is the mayor of the City.
+< The City has a new mayor called Bob Ray.
+< The City has a previous mayor called Ann Lee.

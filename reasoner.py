@@ -134,6 +134,21 @@ def derive(kb):
             yield Fact("IS", q.subj, left[0], None, q.tense), qm.certainty, ("answered", q)
 
 
+    # Rule 7, exclusive choice: every P is an a or a b  =>  an a is probably not a b,
+    # and anyone who is (was) an a is probably not a b
+    for u, um in kb.facts("IS", certain=True):
+        if u.subj.quant != "every" or u.obj.quant != "or" or u.neg:
+            continue
+        for a in u.obj.parts:
+            for b in u.obj.parts:
+                if b == a:
+                    continue
+                yield Fact("IS", NP("indef", a.words), NP("indef", b.words), neg=True), PROBABLE, None
+                for f, m in kb.facts("IS"):
+                    if f.subj.quant == "proper" and not f.neg and f.obj.common and f.obj.words == a.words:
+                        yield Fact("IS", f.subj, NP("indef", b.words), neg=True), PROBABLE, None
+
+
 def conflicts(kb, facts):
     """Exclusive "or": every P is an a or a b, so nobody is both an a and a b."""
     for u, _ in kb.facts("IS"):
@@ -485,6 +500,8 @@ class Reasoner:
             f, c = fr[0], fr[1]
             if f.rel == "HAS" and f.extra is not None and f.obj.common and (f.subj, f.obj.words) in covered:
                 continue
+            if len(fr) == 2:
+                f = self.with_siblings(f, c)
             k = fr[2] if len(fr) > 2 else self.first_fit(f)
             if k is None:
                 items.append(["msg", f"({f})", None])
@@ -496,6 +513,15 @@ class Reasoner:
                 items.append([k, f, c])
         lines = [f if k == "msg" else self.g.write(k, f, c, self.forms, self.plurals) for k, f, c in items]
         return list(dict.fromkeys(lines))
+
+    def with_siblings(self, f, c):
+        """A conclusion about x and y is said together with the same, earlier ones about x and z:
+        "Paul is probably a child of John and Anna"."""
+        if f.extra is None or f.extra.quant != "proper":
+            return f
+        same = [g.extra for g, m in self.kb.facts(f.rel) if m.certainty == c and g.extra is not None
+                and g.extra.quant == "proper" and (g.subj, g.obj, g.tense, g.neg) == (f.subj, f.obj, f.tense, f.neg)]
+        return replace(f, extra=group("and", same)) if len(same) > 1 and f.extra in same else f
 
     @staticmethod
     def join(item, f):
@@ -511,7 +537,7 @@ class Reasoner:
         a, b = getattr(g, diff[0]), getattr(f, diff[0])
         parts = a.parts if a.quant == "and" else (a,)
         if b in parts or b.quant not in ("proper", "indef", "def") \
-                or any(p.quant not in ("proper", "indef", "def") for p in parts):
+                or any(p.quant not in ("proper", "indef", "def") or p.cls != b.cls for p in parts):
             return False
         item[1] = replace(g, **{diff[0]: group("and", list(parts) + [b])})
         return True
