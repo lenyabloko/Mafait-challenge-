@@ -1,53 +1,83 @@
-# A generic reasoner for Mafait's challenge
+# Sentence Logic
 
-Mafait's challenge: https://www.mafait.org/challenge
+A reasoner in restricted natural language, with a window that works like Menno Mafait's
+[Thinknowlogy](https://www.mafait.org). It answers his [scientific challenge](https://www.mafait.org/challenge),
+Blocks 1 to 9, in English and Dutch.
 
-Run `python3 run_examples.py` to check the examples, or `python3 reasoner.py en|nl` to type sentences on stdin.
-Python 3 only, no packages.
+Sentence Logic is a separate program, written from scratch. It is not made by Menno Mafait and holds none
+of his code or texts; his program, screenshots and example file were used only to see how it behaves.
 
-## Result
-Blocks 1 to 7 pass: all 50 given sentences (25 English, 25 Dutch) produce every line Mafait's PDFs require.
-Each language file runs in **one** reasoner as **one session**, so later blocks use what earlier blocks taught
-(Block 4 uses Michael from Block 2; Block 6 knows James from Block 5).
-Block 8 lines are optional; `run_examples.py` marks which ones are and aren't written.
-`en_new.txt` and `nl_new.txt` run 19 more sentences each with other names and nouns (teams, coaches, mayors,
-cats and dogs), to show nothing is fitted to Mafait's words. All 88 pass.
+## Run it
 
-## Design
-- **One engine, no words in it.** `reasoner.py` knows no nouns, names or sentences. Each language is a grammar
-  file: determiners, a few structure words, three notification texts and sentence constructions.
-- **Read into logic.** A sentence becomes noun phrases (names, "a/the X", "every X", "every kind of X",
-  "a specific X", "3 apples", lists with "and", choices with "or") and then facts `IS`, `HAS` and
-  `HAS_TOGETHER`, each with a tense (present/past), a negation and a certainty (certain/probable).
-  A construction states only how its words map onto the logic; the same constructions are used to write.
-- **Generic rules** (the same for every language and noun):
-  1. Inversion: x is an n of y ⇔ y has an n called x, in the same tense (Definitions 1, 10).
-  2. Membership: every F has an n, and x is an n ⇒ x is part of an F (5a, 6a).
-  3. Assumption: every F has an n and an m, and x is an n [of y] ⇒ x has probably an m [y is probably an m of x] (5b).
-  4. Assumption: every F has an n and an m, and x has an n [called y] ⇒ x is probably an m [of y] (6b).
-  5. Syllogism: every n is an m, and x is (was) an n ⇒ x is (was) an m (11, 12).
-  6. Elimination: x is an a or a b, and x is not an a ⇒ x is a b, which answers the question (13).
-  7. Exclusive choice: every P is an a or a b ⇒ an a is probably not a b, and anyone who is (was) an a is
-     probably not a b (Block 8 of 12); a sentence saying x is both is rejected (12).
-  - Grouping: names with counts of the same noun are summed (7); names with the same noun are listed together
-    (8); several "called" names of one noun are counted (9). A plural the input never showed is written as
-    "[plural of 'n' is unknown]".
-  - "the": "x is the n of y" allows one current holder; a new one makes the old one "previous" (14), and a past
-    "x was the n of y" with no current holder means "y has no n anymore" (10).
-  Assumptions are drawn only from certain facts, never from other assumptions.
-- **Written word by word** from the facts: verb number from the nearest noun phrase, tense, a/an from the next
-  word, Dutch ieder/iedere and de/het as the input used them. Sentences that differ in one noun phrase are joined.
+Python 3, no packages.
 
-## Gaps and differences
-- All the rules above are written as code. They are logic, not word knowledge, but Mafait may want them derived
-  from the sentences themselves (Definitions 5 to 14 are close to these rules word for word).
-- Block 6, last line: the English PDF says "Alex is probably a man."; this writes "Alex is a man.", like the
-  Dutch PDF, because the question was answered with certainty.
-- Block 8 (optional): every Block 8 line is written, except where Mafait's two PDFs disagree with each other.
-  English "John is probably a parent of Paul" comes out as "John has probably a child called Paul", as in the
-  Dutch PDF. Dutch "Paul is waarschijnlijk een kind van Anna" comes out as "... van Jan en Anna", as in the
-  English PDF.
-- Plurals are only known from the input ("apples"); otherwise the unknown-plural note is written.
-- a/an goes by spelling, so "an hour" comes out "a hour". A noun can't be a structure word ("part", "kind").
-- Dutch: the order of the two assumptions for Peter and Willem, and the conflict and answer messages, follow the
-  English PDF where the Dutch one was unclear to me.
+```
+python3 gui.py            # the window (needs Tkinter: python3-tk on Linux)
+python3 gui.py nl         # the window in Dutch
+python3 console.py        # the same, as text in a terminal
+python3 run_examples.py   # regression test: 112 of 112 sentences pass
+```
+
+## In the browser
+
+`index.html` runs the same Python code in the browser with Pyodide, so the page needs no server of its own.
+To try it locally: `python3 -m http.server`, then open http://localhost:8000.
+
+## The window
+
+Like Thinknowlogy's:
+
+- Output pane with numbered prompts, `N,Guest> sentence`. The number goes up only for an accepted sentence.
+- Blocks marked `*` for my own words, `<` for sentences and `!` for problems: My conclusions, My assumptions,
+  My questions, My assumptions that have been concluded, My conclusions that have been confirmed,
+  My questions that have been answered, and notes like `You have entered plural noun "parents", which was unknown to me.`
+- Buttons that type a sentence for you: Clear your mind. / Restart. / Undo. / Redo. / Login as Expert. / Help.
+- Sub-menus: `<reasoning>` (read the example files), `<more examples>`, `<change language>`, `<change font>`, `<back>`.
+- Sentences about the program itself: `Read the file "English/reasoning/Scientific challenge".`,
+  `Display the justification report about Paul.`, `Display information about Alex.`,
+  `Change the language to Nederlands.`, and a regression test for the Developer login.
+
+Justification reports list each self-generated sentence with the sentences it was concluded from,
+and every other way to the same conclusion after `and:`:
+
+```
+< Paul is not a girl. Because:
+<                   - Paul is a son of John.
+<                   - Every son is not a girl.
+*                   and:
+<                   - Paul is masculine.
+<                   - Every girl is not masculine.
+```
+
+## How it works
+
+- `grammar/<lang>.json`: the only place with words. Determiners, a few structure words, opposites
+  (feminine/masculine), plural endings, and sentence constructions used both to read and to write.
+- `reasoner.py`: sentences become facts (IS / HAS, tense, negation, certainty: certain, probably, possibly),
+  and 12 generic rules draw conclusions, assumptions and questions until nothing new follows:
+  inversion, membership, assumptions from "every F has an a and a b", syllogism, elimination,
+  exclusive choice, opposites, syllogism between classes, exclusion by an adjective,
+  alternatives ("every parent is a man or a woman, every man is masculine, every woman is feminine,
+  so every parent is masculine or feminine"), and a converse assumption ("a man is probably a person").
+- `console.py`: numbering, layout, undo/redo, commands, reports.
+- `gui.py`: the window, in Tkinter.
+- `interface/<lang>.json`: the window's own texts.
+- `files/`: the example files behind the `<reasoning>` buttons.
+- `examples/`: the regression test, with Mafait's expected lines.
+
+## Where it differs from Thinknowlogy
+
+The challenge asks the system to explain any difference. `python3 run_examples.py` prints each line
+Thinknowlogy writes and Sentence Logic doesn't, with the reason (kept beside the line in `examples/*.txt`).
+Of Thinknowlogy's 96 Block 8 lines, Sentence Logic writes 86 the same, 2 one sentence earlier, and leaves out 8.
+
+- Anna is not "possibly a woman": nothing given says so, and leaning that way would need knowing that
+  Anna is a woman's name, which the challenge rules out. Sentence Logic asks "Is Anna a man or a woman?", as for John.
+- Alex is a man for certain (Block 6), so "Alex is masculine", not "probably masculine".
+- James is known only in the past, so "James was probably not a woman", as Thinknowlogy writes "James was masculine".
+- "John is probably a parent of Paul" is left out: "John is a parent of Paul" was just given as certain.
+- "A boy is probably a person" comes right after "Every boy is masculine", one sentence before Thinknowlogy writes it.
+- Extra lines: a conclusion about a class is also drawn for each known person in it ("James was not a girl"),
+  and each person a choice applies to gets the question ("Is John a father or a mother?", "Is Paul a boy or a man?").
+- "John has a son called Paul" without the comma the window writes, as in the PDF.
+- The `<programming>` examples (Connect Four, Tower of Hanoi) and the family-definition files are not included.

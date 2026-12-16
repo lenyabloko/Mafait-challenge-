@@ -34,10 +34,33 @@
   "and": "en",
   "or": "of",
   "probable": "waarschijnlijk",
+  "possible": "mogelijk",
+  "opposites": [
+    [
+      "vrouwelijk",
+      "mannelijk"
+    ]
+  ],
+  "plural_endings": [
+    [
+      "onen",
+      "oon"
+    ],
+    [
+      "en",
+      ""
+    ],
+    [
+      "s",
+      ""
+    ]
+  ],
   "messages": {
     "conflict": "Deze zin is niet geaccepteerd, omdat het in conflict is met:",
     "answered": "Gedetecteerd dat de gegenereerde vraag beantwoord is:",
-    "unknown_plural": "{0} [meervoud van '{0}' is onbekend]"
+    "unknown_plural": "{0} [meervoud van '{0}' is onbekend]",
+    "not_understood": "Ik begrijp de zin \"{0}\" niet.",
+    "learned_plural": "Je hebt het meervoud \"{0}\" ingevoerd, dat mij onbekend was."
   },
   "constructions": [
     {
@@ -72,6 +95,24 @@
       }
     },
     {
+      "id": "is_niet",
+      "relation": "IS",
+      "pattern": "{subj} is~zijn/was~waren [probable] niet {obj}",
+      "fact": {
+        "neg": true
+      },
+      "requires": {
+        "subj": [
+          "proper",
+          "indef",
+          "every"
+        ],
+        "obj": [
+          "adj"
+        ]
+      }
+    },
+    {
       "id": "is_geen",
       "relation": "IS",
       "pattern": "{subj} is~zijn/was~waren [probable] geen {obj:noun}",
@@ -81,7 +122,8 @@
       "requires": {
         "subj": [
           "proper",
-          "indef"
+          "indef",
+          "every"
         ]
       }
     },
@@ -93,13 +135,15 @@
         "subj": [
           "proper",
           "every",
-          "and"
+          "and",
+          "indef"
         ],
         "obj": [
           "indef",
           "def",
           "or",
-          "plural"
+          "plural",
+          "adj"
         ]
       }
     },
@@ -175,7 +219,8 @@
         "obj": [
           "indef",
           "def",
-          "count"
+          "count",
+          "and"
         ]
       }
     },

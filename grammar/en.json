@@ -33,10 +33,29 @@
   "and": "and",
   "or": "or",
   "probable": "probably",
+  "possible": "possibly",
+  "opposites": [
+    [
+      "feminine",
+      "masculine"
+    ]
+  ],
+  "plural_endings": [
+    [
+      "men",
+      "man"
+    ],
+    [
+      "s",
+      ""
+    ]
+  ],
   "messages": {
     "conflict": "This sentence is not accepted, because it conflicts with:",
     "answered": "Detected that the generated question has been answered:",
-    "unknown_plural": "{0} [plural of '{0}' is unknown]"
+    "unknown_plural": "{0} [plural of '{0}' is unknown]",
+    "not_understood": "I don't understand the sentence \"{0}\".",
+    "learned_plural": "You have entered plural noun \"{0}\", which was unknown to me."
   },
   "constructions": [
     {
@@ -80,10 +99,12 @@
       "requires": {
         "subj": [
           "proper",
-          "indef"
+          "indef",
+          "every"
         ],
         "obj": [
-          "indef"
+          "indef",
+          "adj"
         ]
       }
     },
@@ -95,13 +116,15 @@
         "subj": [
           "proper",
           "every",
-          "and"
+          "and",
+          "indef"
         ],
         "obj": [
           "indef",
           "def",
           "or",
-          "plural"
+          "plural",
+          "adj"
         ]
       }
     },
@@ -177,7 +200,8 @@
         "obj": [
           "indef",
           "def",
-          "count"
+          "count",
+          "and"
         ]
       }
     },

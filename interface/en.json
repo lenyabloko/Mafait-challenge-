@@ -1,0 +1,85 @@
+{
+  "language": "English",
+  "folder": "English",
+  "title": "Sentence Logic - a reasoner in restricted natural language",
+  "guest": "Guest",
+  "expert": "Expert",
+  "developer": "Developer",
+  "startup": [
+    "Sentence Logic reads sentences in a restricted grammar, turns them into logic,",
+    "draws conclusions and assumptions, asks questions about gaps in its knowledge,",
+    "and writes everything back as sentences, in English and in Dutch.",
+    "It knows no words of its own: all knowledge comes from your sentences.",
+    "-----------------------------------------------------------------",
+    "Its window works like Menno Mafait's Thinknowlogy (mafait.org), whose",
+    "challenge it answers. It is a separate program, not made by him.",
+    "-----------------------------------------------------------------",
+    "Click <reasoning> to read the examples of the challenge, or type a sentence.",
+    "Available languages: English, Nederlands."
+  ],
+  "headers": {
+    "confirmed_conclusion": "My conclusions that have been confirmed:",
+    "confirmed_assumption": "My assumptions that have been confirmed:",
+    "answered": "My questions that have been answered:",
+    "conclusion": "My conclusions:",
+    "assumption": "My assumptions:",
+    "question": "My questions:",
+    "info": "What I know about {0}:",
+    "concluded_assumption": "My assumptions that have been concluded:",
+    "input": "Your information:"
+  },
+  "because": "Because:",
+  "and": "and:",
+  "commands": {
+    "clear": "Clear your mind.",
+    "restart": "Restart.",
+    "undo": "Undo.",
+    "redo": "Redo.",
+    "login": "Login as {0}.",
+    "help": "Help.",
+    "read": "Read the file \"{0}\".",
+    "test": "Read the test file \"regression test\".",
+    "language": "Change the language to {0}.",
+    "justification": "Display the justification report about {0}.",
+    "information": "Display information about {0}."
+  },
+  "replies": {
+    "cleared": "My mind is clear.",
+    "undone": "I have undone sentence number {0}.",
+    "redone": "I have redone sentence number {0}.",
+    "nothing_to_undo": "There is no sentence to undo.",
+    "nothing_to_redo": "There is no sentence to redo.",
+    "logged_in": "Welcome, {0}.",
+    "no_file": "I can't find the file \"{0}\".",
+    "language": "I will use English from now on. What I know stays as it was said.",
+    "nothing_about": "I have no self-generated knowledge about {0}.",
+    "nothing_known": "I know nothing about {0}.",
+    "test": "Regression test: {0} of {1} sentences pass."
+  },
+  "help": [
+    "Type a sentence and press Enter, or click a button: most buttons type a sentence for you.",
+    "Clear your mind. - forget everything I was told.",
+    "Restart. - start again from the beginning.",
+    "Undo. and Redo. - take back the last sentence, or give it back.",
+    "Read the file \"English/reasoning/Scientific challenge\". - read a file of sentences.",
+    "Display information about Paul. - everything I know about Paul.",
+    "Display the justification report about Paul. - what I concluded about Paul, and why.",
+    "Change the language to Nederlands. - read and write Dutch.",
+    "Lines that start with # are comments."
+  ],
+  "buttons": {
+    "reasoning": "<reasoning>",
+    "more": "<more examples>",
+    "language": "<change language>",
+    "font": "<change font>",
+    "back": "<back>",
+    "guide": "Use the buttons, or type a sentence and press Enter."
+  },
+  "more_examples": [
+    "Display information about Paul.",
+    "Display the justification report about Paul.",
+    "Display the justification report about Alex.",
+    "Display the justification report about parents."
+  ],
+  "reasoning_folder": "reasoning"
+}

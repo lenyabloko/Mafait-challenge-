@@ -1,0 +1,82 @@
+#-----------------------------------------------------------------
+# Dit bestand leest de voorbeelden van Mafaits wetenschappelijke uitdaging, blokken 1 tot 9.
+#-----------------------------------------------------------------
+# Blok 1, definitie 1
+Paul is een zoon van Jan.
+Anna heeft een dochter genaamd Laura.
+#-----------------------------------------------------------------
+# Blok 1, definitie 2
+Iedere auto heeft een motor.
+Een zeil is deel van iedere zeilboot.
+#-----------------------------------------------------------------
+# Blok 1, definitie 3
+Iedere soort vloeistof heeft een specifiek kookpunt.
+Een condensatiepunt is karakteristiek voor ieder soort gas.
+#-----------------------------------------------------------------
+# Blok 2, definitie 4
+Ieder gezin heeft een ouder en een kind.
+#-----------------------------------------------------------------
+# Blok 2, definities 5a en 5b
+Sjors is een ouder.
+André is een kind.
+#-----------------------------------------------------------------
+# Blok 2, definities 6a en 6b (volgorde zoals in de Engelse PDF)
+Peter heeft een ouder.
+Willem heeft een kind.
+#-----------------------------------------------------------------
+# Blok 3, definitie 7
+Jan heeft 3 appels.
+Piet heeft 4 appels.
+Piet heeft 4 peren.
+#-----------------------------------------------------------------
+# Blok 4, definities 8 en 9
+Jan is een ouder van Paul.
+Anna is een ouder van Paul.
+Paul heeft 2 ouders, genaamd Jan en Anna.
+#-----------------------------------------------------------------
+# Blok 5, definities 10 en 11
+Johan was de vader van Peter.
+Iedere vader is een man.
+#-----------------------------------------------------------------
+# Blok 6, definities 12 en 13
+Iedere persoon is een man of een vrouw.
+Anne is een man en een vrouw.
+Anne is een persoon.
+Anne is geen vrouw.
+#-----------------------------------------------------------------
+# Blok 7, definitie 14
+Donald Trump is de president van de Verenigde Staten.
+Joe Biden is de president van de Verenigde Staten.
+Donald Trump is de president van de Verenigde Staten.
+#-----------------------------------------------------------------
+# Blok 8, geavanceerd redeneren
+Iedere vrouw is vrouwelijk.
+Iedere man is mannelijk.
+Iedere ouder is een man of een vrouw.
+Iedere vader is een man.
+Iedere moeder is een vrouw.
+Iedere ouder is een vader of een moeder.
+Ieder meisje is vrouwelijk.
+Iedere jongen is mannelijk.
+Iedere zoon is een jongen of een man.
+Iedere dochter is een meisje of een vrouw.
+Iedere filosoof is sterfelijk.
+Socrates was een filosoof.
+#-----------------------------------------------------------------
+# Blok 9, verantwoordingsverslagen
+Toon het verantwoordingsverslag over ouders.
+Toon het verantwoordingsverslag over personen.
+Toon het verantwoordingsverslag over moeders.
+Toon het verantwoordingsverslag over vrouwen.
+Toon het verantwoordingsverslag over Paul.
+Toon het verantwoordingsverslag over Jan.
+Toon het verantwoordingsverslag over Anna.
+Toon het verantwoordingsverslag over Laura.
+Toon het verantwoordingsverslag over Michael.
+Toon het verantwoordingsverslag over Adam.
+Toon het verantwoordingsverslag over Peter.
+Toon het verantwoordingsverslag over Ronald.
+Toon het verantwoordingsverslag over Johan.
+Toon het verantwoordingsverslag over Socrates.
+Toon het verantwoordingsverslag over Anne.
+Toon informatie over Anne.

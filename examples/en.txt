@@ -1,4 +1,4 @@
-# Mafait's challenge, English PDF. "> " is given, "< " is required output, "? " is optional (Block 8 only).
+# Mafait's challenge, English PDF. "> " is given, "< " is required output, "? " is optional (a line only Mafait writes).
 # The whole file runs in ONE reasoner, as one session: later blocks use names from earlier ones.
 
 ## Block 1, Definition 1
@@ -48,13 +48,13 @@
 ? John is part of a family.
 ? Paul is probably a child of John.
 ? Paul is probably part of a family.
-? John is probably a parent of Paul.
+? John is probably a parent of Paul.  # "John is a parent of Paul" was just given as certain; a probable copy adds nothing.
 > Anna is a parent of Paul.
 < Paul has 2 parent [plural of 'parent' is unknown], called John and Anna.
 ? John, Michael and Anna are parent [plural of 'parent' is unknown].
 ? Anna is part of a family.
 ? Paul is probably a child of John and Anna.
-? Anna is probably a parent of Paul.
+? Anna is probably a parent of Paul.  # "Anna is a parent of Paul" was just given as certain; a probable copy adds nothing.
 
 ## Block 5, Definitions 10 and 11
 > James was the father of Joe.
@@ -66,7 +66,7 @@
 ## Block 6, Definitions 12 and 13
 > Every person is a man or a woman.
 ? A man is probably not a woman.
-? James is probably not a woman.
+? James is probably not a woman.  # James is known only in the past ("James was the father of Joe"), so I write "James was probably not a woman", as Mafait writes "James was masculine".
 ? A woman is probably not a man.
 > Alex is a man and a woman.
 < This sentence is not accepted, because it conflicts with:
@@ -88,3 +88,113 @@
 < The United States has a new president called Donald Trump.
 < The United States has a previous president called Joe Biden.
 < The United States had a president called Donald Trump.
+
+## Block 8, Advanced reasoning (Mafait's input file and screenshots; "? " = Mafait writes it, I don't)
+> Every woman is feminine.
+< Every woman is not masculine.
+> Every man is masculine.
+< Every man is not a woman.
+< Every woman is not a man.
+< James was masculine.
+< Every man is not feminine.
+< Every father is masculine.
+< James was not a woman.
+< Every father is not a woman.
+< Every person is masculine or feminine.
+< James was not feminine.
+< Every father is not feminine.
+< Every woman is not a father.
+< A woman is probably a person.
+< A man is probably a person.
+< James was probably a person.
+< A father is probably a person.
+? Alex is probably masculine.  # "Alex is a man" was concluded for certain in Block 6, so I write "Alex is masculine" without "probably".
+? Alex is probably not feminine.  # "Alex is a man" was concluded for certain in Block 6, so I write "Alex is not feminine" without "probably".
+> Every parent is a man or a woman.
+< Is Michael a man or a woman?
+< Is Ronald a man or a woman?
+< Is John a man or a woman?
+< A parent is probably a person.
+< Every parent is masculine or feminine.
+< Michael is probably a person.
+< Ronald is possibly a person.
+< John is probably a person.
+< Anna is probably a person.
+< Is Michael masculine or feminine?
+< Is Ronald masculine or feminine?
+< Is John masculine or feminine?
+? Anna is possibly a woman.  # Nothing given says whether Anna is a man or a woman; leaning to woman would need knowing that Anna is a woman's name, which the challenge rules out. So I ask "Is Anna a man or a woman?", as for John, Michael and Ronald.
+? Anna is possibly not masculine.  # Nothing given says whether Anna is a man or a woman; leaning to woman would need knowing that Anna is a woman's name, which the challenge rules out. So I ask "Is Anna a man or a woman?", as for John, Michael and Ronald.
+? Anna is possibly not a man.  # Nothing given says whether Anna is a man or a woman; leaning to woman would need knowing that Anna is a woman's name, which the challenge rules out. So I ask "Is Anna a man or a woman?", as for John, Michael and Ronald.
+? Anna is possibly not a father.  # Nothing given says whether Anna is a man or a woman; leaning to woman would need knowing that Anna is a woman's name, which the challenge rules out. So I ask "Is Anna a man or a woman?", as for John, Michael and Ronald.
+? Anna is possibly feminine.  # Nothing given says whether Anna is a man or a woman; leaning to woman would need knowing that Anna is a woman's name, which the challenge rules out. So I ask "Is Anna a man or a woman?", as for John, Michael and Ronald.
+> Every father is a man.
+> Every mother is a woman.
+< Every mother is feminine.
+< Every mother is not masculine.
+< Every mother is not a man.
+< Every mother is not a father.
+< A mother is probably a person.
+< Every man is not a mother.
+< Every father is not a mother.
+> Every parent is a father or a mother.
+? Anna is possibly a mother.  # Nothing given says whether Anna is a father or a mother, so I ask "Is Anna a father or a mother?".
+> Every girl is feminine.
+< Every girl is not masculine.
+< Every girl is not a man.
+< Every girl is not a father.
+< Every man is not a girl.
+< Every father is not a girl.
+> Every boy is masculine.
+< Every boy is not feminine.
+< Every boy is not a woman.
+< Every boy is not a mother.
+< Every boy is not a girl.
+< Every woman is not a boy.
+< Every mother is not a boy.
+< Every girl is not a boy.
+> Every son is a boy or a man.
+< A boy is probably not a man.
+< A man is probably not a boy.
+< Every son is masculine.
+< Every son is not feminine.
+< Every son is not a woman.
+< Every son is not a mother.
+< Every son is not a girl.
+< A son is probably a person.
+< Paul is masculine.
+< Paul is not feminine.
+< Paul is not a woman.
+< Paul is not a mother.
+< Paul is not a girl.
+< Paul is probably a person.
+< Every woman is not a son.
+< Every mother is not a son.
+< Every girl is not a son.
+? A boy is probably a person.
+> Every daughter is a girl or a woman.
+< Is Laura a girl or a woman?
+< A girl is probably not a woman.
+< A woman is probably not a girl.
+< Every daughter is feminine.
+< Every daughter is not masculine.
+< Every daughter is not a man.
+< Every daughter is not a father.
+< A daughter is probably a person.
+< Every daughter is not a boy.
+< Every daughter is not a son.
+< Laura is feminine.
+< Laura is not masculine.
+< Laura is not a man.
+< Laura is not a father.
+< Laura is probably a person.
+< Laura is not a boy.
+< Laura is not a son.
+< Every man is not a daughter.
+< Every father is not a daughter.
+< Every boy is not a daughter.
+< Every son is not a daughter.
+? A girl is probably a person.
+> Every philosopher is mortal.
+> Socrates was a philosopher.
+< Socrates was mortal.

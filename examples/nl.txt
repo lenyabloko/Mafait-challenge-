@@ -53,7 +53,7 @@
 < Paul heeft 2 ouder [meervoud van 'ouder' is onbekend], genaamd Jan en Anna.
 ? Jan, Sjors en Anna zijn ouder [meervoud van 'ouder' is onbekend].
 ? Anna is deel van een gezin.
-? Paul is waarschijnlijk een kind van Anna.
+? Paul is waarschijnlijk een kind van Anna.  # I write the joined line "Paul is waarschijnlijk een kind van Jan en Anna", as Mafait does in English.
 ? Anna heeft waarschijnlijk een kind genaamd Paul.
 
 ## Blok 5, definities 10 en 11
@@ -66,7 +66,7 @@
 ## Blok 6, definities 12 en 13
 > Iedere persoon is een man of een vrouw.
 ? Een man is waarschijnlijk geen vrouw.
-? Johan is waarschijnlijk geen vrouw.
+? Johan is waarschijnlijk geen vrouw.  # Johan is known only in the past, so I write "Johan was waarschijnlijk geen vrouw".
 ? Een vrouw is waarschijnlijk geen man.
 > Anne is een man en een vrouw.
 < Deze zin is niet geaccepteerd, omdat het in conflict is met:
@@ -88,3 +88,103 @@
 < De Verenigde Staten heeft een nieuwe president genaamd Donald Trump.
 < De Verenigde Staten heeft een vorige president genaamd Joe Biden.
 < De Verenigde Staten had een president genaamd Donald Trump.
+
+## Blok 8, geavanceerd redeneren (Mafaits invoerbestand)
+> Iedere vrouw is vrouwelijk.
+< Iedere vrouw is niet mannelijk.
+> Iedere man is mannelijk.
+< Iedere man is geen vrouw.
+< Iedere vrouw is geen man.
+< Johan was mannelijk.
+< Iedere man is niet vrouwelijk.
+< Iedere vader is mannelijk.
+< Johan was geen vrouw.
+< Iedere vader is geen vrouw.
+< Iedere persoon is mannelijk of vrouwelijk.
+< Johan was niet vrouwelijk.
+< Iedere vader is niet vrouwelijk.
+< Iedere vrouw is geen vader.
+< Een vrouw is waarschijnlijk een persoon.
+< Een man is waarschijnlijk een persoon.
+< Johan was waarschijnlijk een persoon.
+< Een vader is waarschijnlijk een persoon.
+> Iedere ouder is een man of een vrouw.
+< Is Sjors een man of een vrouw?
+< Is Willem een man of een vrouw?
+< Is Jan een man of een vrouw?
+< Een ouder is waarschijnlijk een persoon.
+< Iedere ouder is mannelijk of vrouwelijk.
+< Sjors is waarschijnlijk een persoon.
+< Willem is mogelijk een persoon.
+< Jan is waarschijnlijk een persoon.
+< Anna is waarschijnlijk een persoon.
+< Is Sjors mannelijk of vrouwelijk?
+< Is Willem mannelijk of vrouwelijk?
+< Is Jan mannelijk of vrouwelijk?
+> Iedere vader is een man.
+> Iedere moeder is een vrouw.
+< Iedere moeder is vrouwelijk.
+< Iedere moeder is niet mannelijk.
+< Iedere moeder is geen man.
+< Iedere moeder is geen vader.
+< Een moeder is waarschijnlijk een persoon.
+< Iedere man is geen moeder.
+< Iedere vader is geen moeder.
+> Iedere ouder is een vader of een moeder.
+> Ieder meisje is vrouwelijk.
+< Ieder meisje is niet mannelijk.
+< Ieder meisje is geen man.
+< Ieder meisje is geen vader.
+< Iedere man is geen meisje.
+< Iedere vader is geen meisje.
+> Iedere jongen is mannelijk.
+< Iedere jongen is niet vrouwelijk.
+< Iedere jongen is geen vrouw.
+< Iedere jongen is geen moeder.
+< Iedere jongen is geen meisje.
+< Iedere vrouw is geen jongen.
+< Iedere moeder is geen jongen.
+< Ieder meisje is geen jongen.
+> Iedere zoon is een jongen of een man.
+< Een jongen is waarschijnlijk geen man.
+< Een man is waarschijnlijk geen jongen.
+< Iedere zoon is mannelijk.
+< Iedere zoon is niet vrouwelijk.
+< Iedere zoon is geen vrouw.
+< Iedere zoon is geen moeder.
+< Iedere zoon is geen meisje.
+< Een zoon is waarschijnlijk een persoon.
+< Paul is mannelijk.
+< Paul is niet vrouwelijk.
+< Paul is geen vrouw.
+< Paul is geen moeder.
+< Paul is geen meisje.
+< Paul is waarschijnlijk een persoon.
+< Iedere vrouw is geen zoon.
+< Iedere moeder is geen zoon.
+< Ieder meisje is geen zoon.
+> Iedere dochter is een meisje of een vrouw.
+< Is Laura een meisje of een vrouw?
+< Een meisje is waarschijnlijk geen vrouw.
+< Een vrouw is waarschijnlijk geen meisje.
+< Iedere dochter is vrouwelijk.
+< Iedere dochter is niet mannelijk.
+< Iedere dochter is geen man.
+< Iedere dochter is geen vader.
+< Een dochter is waarschijnlijk een persoon.
+< Iedere dochter is geen jongen.
+< Iedere dochter is geen zoon.
+< Laura is vrouwelijk.
+< Laura is niet mannelijk.
+< Laura is geen man.
+< Laura is geen vader.
+< Laura is waarschijnlijk een persoon.
+< Laura is geen jongen.
+< Laura is geen zoon.
+< Iedere man is geen dochter.
+< Iedere vader is geen dochter.
+< Iedere jongen is geen dochter.
+< Iedere zoon is geen dochter.
+> Iedere filosoof is sterfelijk.
+> Socrates was een filosoof.
+< Socrates was sterfelijk.

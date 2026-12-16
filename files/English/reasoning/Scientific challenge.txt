@@ -1,0 +1,83 @@
+#-----------------------------------------------------------------
+# This file reads the examples of Mafait's scientific challenge, Blocks 1 to 9.
+#-----------------------------------------------------------------
+# Block 1, Definition 1
+Paul is a son of John.
+Anna has a daughter called Laura.
+#-----------------------------------------------------------------
+# Block 1, Definition 2
+Every car has an engine.
+A sail is part of every sailboat.
+#-----------------------------------------------------------------
+# Block 1, Definition 3
+Every kind of liquid has a specific boiling point.
+A condensation point is characteristic for every kind of gas.
+#-----------------------------------------------------------------
+# Block 2, Definition 4
+Every family has a parent and a child.
+#-----------------------------------------------------------------
+# Block 2, Definitions 5a and 5b
+Michael is a parent.
+Adam is a child.
+#-----------------------------------------------------------------
+# Block 2, Definitions 6a and 6b
+Peter has a parent.
+Ronald has a child.
+#-----------------------------------------------------------------
+# Block 3, Definition 7
+John has 3 apples.
+Peter has 4 apples.
+Peter has 4 pears.
+#-----------------------------------------------------------------
+# Block 4, Definitions 8 and 9
+John is a parent of Paul.
+Anna is a parent of Paul.
+Paul has 2 parents, called John and Anna.
+#-----------------------------------------------------------------
+# Block 5, Definitions 10 and 11
+James was the father of Joe.
+Every father is a man.
+#-----------------------------------------------------------------
+# Block 6, Definitions 12 and 13
+Every person is a man or a woman.
+Alex is a man and a woman.
+Alex is a person.
+Alex is not a woman.
+#-----------------------------------------------------------------
+# Block 7, Definition 14
+Donald Trump is the president of the United States.
+Joe Biden is the president of the United States.
+Donald Trump is the president of the United States.
+#-----------------------------------------------------------------
+# Block 8, Advanced reasoning
+Every woman is feminine.
+Every man is masculine.
+Every parent is a man or a woman.
+Every father is a man.
+Every mother is a woman.
+Every parent is a father or a mother.
+Every girl is feminine.
+Every boy is masculine.
+Every son is a boy or a man.
+Every daughter is a girl or a woman.
+Every philosopher is mortal.
+Socrates was a philosopher.
+#-----------------------------------------------------------------
+# Block 9, Justification reports
+Display the justification report about parents.
+Display the justification report about persons.
+Display the justification report about mothers.
+Display the justification report about women.
+Display the justification report about Paul.
+Display the justification report about John.
+Display the justification report about Anna.
+Display the justification report about Laura.
+Display the justification report about Michael.
+Display the justification report about Adam.
+Display the justification report about Peter.
+Display the justification report about Ronald.
+Display the justification report about James.
+Display the justification report about Joe.
+Display the justification report about Socrates.
+Display the justification report about Alex.
+Display information about Alex.

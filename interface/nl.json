@@ -1,0 +1,85 @@
+{
+  "language": "Nederlands",
+  "folder": "Nederlands",
+  "title": "Sentence Logic - een redeneerder in beperkte natuurlijke taal",
+  "guest": "Gast",
+  "expert": "Expert",
+  "developer": "Ontwikkelaar",
+  "startup": [
+    "Sentence Logic leest zinnen in een beperkte grammatica, zet ze om in logica,",
+    "trekt conclusies, maakt veronderstellingen, stelt vragen over gaten in zijn kennis,",
+    "en schrijft alles terug als zinnen, in het Engels en in het Nederlands.",
+    "Het kent zelf geen woorden: alle kennis komt uit jouw zinnen.",
+    "-----------------------------------------------------------------",
+    "Het venster werkt zoals Thinknowlogy van Menno Mafait (mafait.org), wiens",
+    "uitdaging het beantwoordt. Het is een apart programma, niet door hem gemaakt.",
+    "-----------------------------------------------------------------",
+    "Klik op <redeneren> om de voorbeelden van de uitdaging te lezen, of typ een zin.",
+    "Beschikbare talen: English, Nederlands."
+  ],
+  "headers": {
+    "confirmed_conclusion": "Mijn conclusies die bevestigd zijn:",
+    "confirmed_assumption": "Mijn veronderstellingen die bevestigd zijn:",
+    "answered": "Mijn vragen die beantwoord zijn:",
+    "conclusion": "Mijn conclusies:",
+    "assumption": "Mijn veronderstellingen:",
+    "question": "Mijn vragen:",
+    "info": "Wat ik weet over {0}:",
+    "concluded_assumption": "Mijn veronderstellingen die geconcludeerd zijn:",
+    "input": "Jouw informatie:"
+  },
+  "because": "Omdat:",
+  "and": "en:",
+  "commands": {
+    "clear": "Maak je hoofd leeg.",
+    "restart": "Herstart.",
+    "undo": "Ongedaan maken.",
+    "redo": "Opnieuw.",
+    "login": "Log in als {0}.",
+    "help": "Help.",
+    "read": "Lees het bestand \"{0}\".",
+    "test": "Lees het testbestand \"regressie-test\".",
+    "language": "Verander de taal in {0}.",
+    "justification": "Toon het verantwoordingsverslag over {0}.",
+    "information": "Toon informatie over {0}."
+  },
+  "replies": {
+    "cleared": "Mijn hoofd is leeg.",
+    "undone": "Ik heb zin nummer {0} ongedaan gemaakt.",
+    "redone": "Ik heb zin nummer {0} opnieuw gedaan.",
+    "nothing_to_undo": "Er is geen zin om ongedaan te maken.",
+    "nothing_to_redo": "Er is geen zin om opnieuw te doen.",
+    "logged_in": "Welkom, {0}.",
+    "no_file": "Ik kan het bestand \"{0}\" niet vinden.",
+    "language": "Ik gebruik vanaf nu Nederlands. Wat ik weet blijft zoals het gezegd is.",
+    "nothing_about": "Ik heb geen zelf gegenereerde kennis over {0}.",
+    "nothing_known": "Ik weet niets over {0}.",
+    "test": "Regressie-test: {0} van {1} zinnen geslaagd."
+  },
+  "help": [
+    "Typ een zin en druk op Enter, of klik op een knop: de meeste knoppen typen een zin voor je.",
+    "Maak je hoofd leeg. - vergeet alles wat mij verteld is.",
+    "Herstart. - begin opnieuw.",
+    "Ongedaan maken. en Opnieuw. - neem de laatste zin terug, of geef hem terug.",
+    "Lees het bestand \"Nederlands/redeneren/Wetenschappelijke uitdaging\". - lees een bestand met zinnen.",
+    "Toon informatie over Paul. - alles wat ik over Paul weet.",
+    "Toon het verantwoordingsverslag over Paul. - wat ik over Paul concludeerde, en waarom.",
+    "Verander de taal in English. - lees en schrijf Engels.",
+    "Regels die met # beginnen zijn commentaar."
+  ],
+  "buttons": {
+    "reasoning": "<redeneren>",
+    "more": "<meer voorbeelden>",
+    "language": "<verander taal>",
+    "font": "<verander lettertype>",
+    "back": "<terug>",
+    "guide": "Gebruik de knoppen, of typ een zin en druk op Enter."
+  },
+  "more_examples": [
+    "Toon informatie over Paul.",
+    "Toon het verantwoordingsverslag over Paul.",
+    "Toon het verantwoordingsverslag over Anne.",
+    "Toon het verantwoordingsverslag over ouders."
+  ],
+  "reasoning_folder": "redeneren"
+}

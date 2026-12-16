@@ -1,0 +1,25 @@
+#-----------------------------------------------------------------
+# Nieuwe zinnen, niet uit Mafaits voorbeelden: andere namen en woorden.
+Lisa is een zus van Tom.
+Iedere fiets heeft een wiel.
+Een mast is deel van ieder schip.
+Iedere soort metaal heeft een specifiek smeltpunt.
+Ieder team heeft een coach en een speler.
+Sara is een coach.
+Ben heeft een coach.
+Mia heeft 2 sinaasappels.
+Leo heeft 5 sinaasappels.
+Sara is een coach van Ben.
+Kim is een coach van Ben.
+Max was de eigenaar van Rex.
+Iedere eigenaar is een volwassene.
+Ieder dier is een kat of een hond.
+Rex is een kat en een hond.
+Rex is een dier.
+Rex is geen kat.
+Ann Lee is de burgemeester van de Stad.
+Bob Ray is de burgemeester van de Stad.
+#-----------------------------------------------------------------
+# Verantwoordingsverslagen
+Toon het verantwoordingsverslag over Ben.
+Toon informatie over Rex.

@@ -1,0 +1,25 @@
+#-----------------------------------------------------------------
+# New sentences, not from Mafait's examples: other names and nouns.
+Lisa is a sister of Tom.
+Every bicycle has a wheel.
+A mast is part of every ship.
+Every kind of metal has a specific melting point.
+Every team has a coach and a player.
+Sarah is a coach.
+Ben has a coach.
+Mia has 2 oranges.
+Leo has 5 oranges.
+Sarah is a coach of Ben.
+Kim is a coach of Ben.
+Max was the owner of Rex.
+Every owner is an adult.
+Every animal is a cat or a dog.
+Rex is a cat and a dog.
+Rex is an animal.
+Rex is not a cat.
+Ann Lee is the mayor of the City.
+Bob Ray is the mayor of the City.
+#-----------------------------------------------------------------
+# Justification reports
+Display the justification report about Ben.
+Display information about Rex.
