@@ -1,5 +1,5 @@
-# Mafaits challenge, Nederlandse PDF. "> " is gegeven, "< " is de verwachte conclusie of aanname.
-# Het hele bestand loopt in EEN redeneerder.
+# Mafaits challenge, Nederlandse PDF. "> " is gegeven, "< " is verplichte uitvoer, "? " is optioneel (alleen Blok 8).
+# Het hele bestand loopt in EEN redeneerder, als een sessie.
 
 ## Blok 1, definitie 1
 > Paul is een zoon van Jan.
@@ -34,3 +34,57 @@
 > Willem heeft een kind.
 < Willem is waarschijnlijk een ouder.
 < Willem is waarschijnlijk deel van een gezin.
+
+## Blok 3, definitie 7
+> Jan heeft 3 appels.
+> Piet heeft 4 appels.
+< Jan en Piet hebben samen 7 appels.
+> Piet heeft 4 peren.
+
+## Blok 4, definities 8 en 9
+> Jan is een ouder van Paul.
+< Paul heeft een ouder genaamd Jan.
+< Jan en Sjors zijn ouder [meervoud van 'ouder' is onbekend].
+? Jan is deel van een gezin.
+? Paul is waarschijnlijk een kind van Jan.
+? Paul is waarschijnlijk deel van een gezin.
+? Jan heeft waarschijnlijk een kind genaamd Paul.
+> Anna is een ouder van Paul.
+< Paul heeft 2 ouder [meervoud van 'ouder' is onbekend], genaamd Jan en Anna.
+? Jan, Sjors en Anna zijn ouder [meervoud van 'ouder' is onbekend].
+? Anna is deel van een gezin.
+? Paul is waarschijnlijk een kind van Anna.
+? Anna heeft waarschijnlijk een kind genaamd Paul.
+
+## Blok 5, definities 10 en 11
+> Johan was de vader van Peter.
+< Peter heeft geen vader meer.
+< Peter had een vader genaamd Johan.
+> Iedere vader is een man.
+< Johan was een man.
+
+## Blok 6, definities 12 en 13
+> Iedere persoon is een man of een vrouw.
+? Een man is waarschijnlijk geen vrouw.
+? Johan is waarschijnlijk geen vrouw.
+? Een vrouw is waarschijnlijk geen man.
+> Anne is een man en een vrouw.
+< Deze zin is niet geaccepteerd, omdat het in conflict is met:
+< Iedere persoon is een man of een vrouw.
+> Anne is een persoon.
+< Is Anne een man of een vrouw?
+> Anne is geen vrouw.
+< Gedetecteerd dat de gegenereerde vraag beantwoord is:
+< Is Anne een man of een vrouw?
+< Anne is een man.
+
+## Blok 7, definitie 14
+> Donald Trump is de president van de Verenigde Staten.
+< De Verenigde Staten heeft een president genaamd Donald Trump.
+> Joe Biden is de president van de Verenigde Staten.
+< De Verenigde Staten heeft een nieuwe president genaamd Joe Biden.
+< De Verenigde Staten heeft een vorige president genaamd Donald Trump.
+> Donald Trump is de president van de Verenigde Staten.
+< De Verenigde Staten heeft een nieuwe president genaamd Donald Trump.
+< De Verenigde Staten heeft een vorige president genaamd Joe Biden.
+< De Verenigde Staten had een president genaamd Donald Trump.

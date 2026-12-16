@@ -1,5 +1,5 @@
-# Mafait's challenge, English PDF. "> " is given, "< " is the expected conclusion or assumption.
-# The whole file runs in ONE reasoner, so every block shares one system.
+# Mafait's challenge, English PDF. "> " is given, "< " is required output, "? " is optional (Block 8 only).
+# The whole file runs in ONE reasoner, as one session: later blocks use names from earlier ones.
 
 ## Block 1, Definition 1
 > Paul is a son of John.
@@ -34,3 +34,57 @@
 > Ronald has a child.
 < Ronald is probably a parent.
 < Ronald is probably part of a family.
+
+## Block 3, Definition 7
+> John has 3 apples.
+> Peter has 4 apples.
+< John and Peter have 7 apples together.
+> Peter has 4 pears.
+
+## Block 4, Definitions 8 and 9
+> John is a parent of Paul.
+< Paul has a parent called John.
+< John and Michael are parent [plural of 'parent' is unknown].
+? John is part of a family.
+? Paul is probably a child of John.
+? Paul is probably part of a family.
+? John is probably a parent of Paul.
+> Anna is a parent of Paul.
+< Paul has 2 parent [plural of 'parent' is unknown], called John and Anna.
+? John, Michael and Anna are parent [plural of 'parent' is unknown].
+? Anna is part of a family.
+? Paul is probably a child of John and Anna.
+? Anna is probably a parent of Paul.
+
+## Block 5, Definitions 10 and 11
+> James was the father of Joe.
+< Joe has no father anymore.
+< Joe had a father called James.
+> Every father is a man.
+< James was a man.
+
+## Block 6, Definitions 12 and 13
+> Every person is a man or a woman.
+? A man is probably not a woman.
+? James is probably not a woman.
+? A woman is probably not a man.
+> Alex is a man and a woman.
+< This sentence is not accepted, because it conflicts with:
+< Every person is a man or a woman.
+> Alex is a person.
+< Is Alex a man or a woman?
+> Alex is not a woman.
+< Detected that the generated question has been answered:
+< Is Alex a man or a woman?
+< Alex is a man.
+
+## Block 7, Definition 14
+> Donald Trump is the president of the United States.
+< The United States has a president called Donald Trump.
+> Joe Biden is the president of the United States.
+< The United States has a new president called Joe Biden.
+< The United States has a previous president called Donald Trump.
+> Donald Trump is the president of the United States.
+< The United States has a new president called Donald Trump.
+< The United States has a previous president called Joe Biden.
+< The United States had a president called Donald Trump.

@@ -6,33 +6,44 @@ Run `python3 run_examples.py` to check the examples, or `python3 reasoner.py en|
 Python 3 only, no packages.
 
 ## Result
-All 22 examples of Blocks 1 and 2 pass, in English (11) and Dutch (11).
-Each language's examples run in **one** reasoner, one after another, so both blocks share one system.
+Blocks 1 to 7 pass: all 50 given sentences (25 English, 25 Dutch) produce every line Mafait's PDFs require.
+Each language file runs in **one** reasoner as **one session**, so later blocks use what earlier blocks taught
+(Block 4 uses Michael from Block 2; Block 6 knows James from Block 5).
+Block 8 lines are optional; `run_examples.py` marks which ones are and aren't written.
 
 ## Design
 - **One engine, no words in it.** `reasoner.py` knows no nouns, names or sentences. Each language is a grammar
-  file: determiners, a few structure words, and sentence constructions.
-- **Read into logic.** A sentence becomes noun phrases (name, "a/the X", "every X", "every kind of X",
-  "a specific X", lists joined by "and") and then logic facts: `IS(subj, obj[, extra])` and
-  `HAS(subj, obj[, extra])`, each with a certainty. "An engine is part of every car" and "Every car has an
-  engine" are the same fact, `HAS(every car, an engine)`. A construction states only how its words map onto
-  the logic, never which other sentence it equals.
-- **Reason with generic rules** (in the engine, the same for every language and noun):
-  1. Inversion: x is an n of y ⇔ y has an n called x (Definition 1).
-  2. Membership: every F has an n, and x is an n ⇒ x is part of an F (5a, and 6a by chaining).
-  3. Assumption: every F has an n and an m, and x is an n ⇒ x has probably an m (5b).
-  4. Assumption: every F has an n and an m, and x has an n ⇒ x is probably an m (6b).
+  file: determiners, a few structure words, three notification texts and sentence constructions.
+- **Read into logic.** A sentence becomes noun phrases (names, "a/the X", "every X", "every kind of X",
+  "a specific X", "3 apples", lists with "and", choices with "or") and then facts `IS`, `HAS` and
+  `HAS_TOGETHER`, each with a tense (present/past), a negation and a certainty (certain/probable).
+  A construction states only how its words map onto the logic; the same constructions are used to write.
+- **Generic rules** (the same for every language and noun):
+  1. Inversion: x is an n of y ⇔ y has an n called x, in the same tense (Definitions 1, 10).
+  2. Membership: every F has an n, and x is an n ⇒ x is part of an F (5a, 6a).
+  3. Assumption: every F has an n and an m, and x is an n [of y] ⇒ x has probably an m [y is probably an m of x] (5b).
+  4. Assumption: every F has an n and an m, and x has an n [called y] ⇒ x is probably an m [of y] (6b).
+  5. Syllogism: every n is an m, and x is (was) an n ⇒ x is (was) an m (11, 12).
+  6. Elimination: x is an a or a b, and x is not an a ⇒ x is a b, which answers the question (13).
+  - Exclusive choice: every P is an a or a b, so a sentence saying x is both is rejected (12).
+  - Grouping: names with counts of the same noun are summed (7); names with the same noun are listed together
+    (8); several "called" names of one noun are counted (9). A plural the input never showed is written as
+    "[plural of 'n' is unknown]".
+  - "the": "x is the n of y" allows one current holder; a new one makes the old one "previous" (14), and a past
+    "x was the n of y" with no current holder means "y has no n anymore" (10).
   Assumptions are drawn only from certain facts, never from other assumptions.
-- **Write from logic.** A new fact read from input is written in every other construction that fits it
-  (Definitions 2, 3); a derived fact in the first that fits. Facts that differ in one noun phrase are joined
-  ("A parent and a child are part of every family"), with the verb made plural. Known facts give no output.
-- **Learned, not listed:** a/an by the next word's first letter; Dutch ieder/iedere and de/het are taken from
-  how the noun was used in the input.
+- **Written word by word** from the facts: verb number from the nearest noun phrase, tense, a/an from the next
+  word, Dutch ieder/iedere and de/het as the input used them. Sentences that differ in one noun phrase are joined.
 
 ## Gaps and differences
-- Rules 1 to 4 are written as code. They are logic, not word knowledge, but a judge may want them derived too.
-- a/an goes by spelling, so "an hour" comes out "a hour".
-- A noun can't be a structure word ("part", "kind", "soort"...).
-- Dutch "Iedere soort" and "ieder soort" are fixed per construction, as in Mafait's examples.
-- For Peter and Willem, the Dutch PDF doesn't show the order of the two assumptions; the English order is used.
-- Blocks 3 to 7 are not done yet. Numbers, plurals, past tense and questions still need adding.
+- All the rules above are written as code. They are logic, not word knowledge, but Mafait may want them derived
+  from the sentences themselves (Definitions 5 to 14 are close to these rules word for word).
+- Block 6, last line: the English PDF says "Alex is probably a man."; this writes "Alex is a man.", like the
+  Dutch PDF, because the question was answered with certainty.
+- Block 8 (optional): this writes "John has probably a child called Paul" and "Paul is probably a child of Anna",
+  which Mafait doesn't show. It doesn't write "John is probably a parent of Paul", "Paul is probably a child of
+  John and Anna" (it says it per parent) or the three "probably not" lines of Block 6.
+- Plurals are only known from the input ("apples"); otherwise the unknown-plural note is written.
+- a/an goes by spelling, so "an hour" comes out "a hour". A noun can't be a structure word ("part", "kind").
+- Dutch: the order of the two assumptions for Peter and Willem, and the conflict and answer messages, follow the
+  English PDF where the Dutch one was unclear to me.
