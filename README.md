@@ -7,6 +7,8 @@ Blocks 1 to 9, in English and Dutch.
 Sentence Logic is a separate program, written from scratch. It is not made by Menno Mafait and holds none
 of his code or texts; his program, screenshots and example file were used only to see how it behaves.
 
+![Sentence Logic demo: four sentences, a conclusion and its justification report](docs/demo.gif)
+
 ## Run it
 
 Python 3, no packages.

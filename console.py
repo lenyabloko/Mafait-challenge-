@@ -97,8 +97,14 @@ class Console:
     def command(self, text):
         c, r = self.ui["commands"], self.ui["replies"]
 
+        articles = {w.lower() for q in ("indef", "def") for w in self.reasoner.g.determiners[q]}
+
         def match(key):
-            pat = re.escape(c[key]).replace(re.escape("{0}"), "(.+?)")
+            # an article in a command may be left out: "Display justification report about parents."
+            words = c[key].split(" ")
+            pat = "".join(("(?:" + re.escape(w) + " )?") if w.lower() in articles and i < len(words) - 1
+                          else re.escape(w) + ("" if i == len(words) - 1 else " ")
+                          for i, w in enumerate(words)).replace(re.escape("{0}"), "(.+?)")
             m = re.fullmatch(pat, text if text.endswith(".") else text + ".", re.IGNORECASE)
             return None if m is None else (m.group(1) if m.groups() else True)
 
